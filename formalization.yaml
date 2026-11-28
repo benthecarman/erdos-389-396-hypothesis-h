@@ -28,12 +28,17 @@ classification:
 
 sources:
   - title: "Schinzel's Hypothesis H implies Erdős problems #396 and #389"
-    type: original-proof
+    type: other
     relationship: other
     note: >-
-      The formalization is the first presentation of this conditional implication
-      and of the associated Lean proofs. It is not a solution of either Erdős
-      problem.
+      This formalization presents a Lean proof of the implication, not a solution
+      of either open problem. Priority of the implication itself is unknown; it
+      is not claimed as a first presentation. A literature search on 28 November
+      2026 covered the discussion threads at https://www.erdosproblems.com/389
+      and https://www.erdosproblems.com/396, Ulas (Int. J. Number Theory 2013,
+      including the Schinzel appendix), the Plasma Erdős wiki at
+      https://erdosproblems.ai, Balog–Wooley (1998), and web and arXiv searches.
+      No prior statement of Hypothesis H ⇒ #396 or Hypothesis H ⇒ #389 was found.
   - title: "Erdős Problem #396"
     authors:
       - "Paul Erdős"
@@ -67,14 +72,36 @@ sources:
     relationship: background
     note: Tao's observation that #396 implies #389 is used to transfer the conditional result.
     author_endorsement: not-contacted
-  - title: "On some problems of the arithmetical theory of continuous iterations of real functions"
+  - title: "Sur certaines hypothèses concernant les nombres premiers"
     authors:
       - "Andrzej Schinzel"
       - "Wacław Sierpiński"
+    id: "https://doi.org/10.4064/aa-4-3-185-208"
     type: paper
+    location: "Acta Arithmetica 4 (1958), no. 3, 185–208. Zbl 0082.25802. EuDML 206115."
     relationship: background
-    note: Origin of Schinzel's Hypothesis H, assumed but not proved.
+    note: >-
+      This is the 1958 paper introducing Schinzel's Hypothesis H, assumed but not
+      proved. The DOI was checked on 28 November 2026 against Crossref and
+      zbMATH (Zbl 0082.25802), which both identify this title, authors, journal,
+      volume, year, and pages.
     author_endorsement: n/a
+  - title: "Smallest k such that Product_{i=0..n} (k-i) divides C(2*k,k)"
+    authors:
+      - "Ralf Stephan"
+    id: "https://oeis.org/A375077"
+    type: other
+    relationship: formalizes
+    note: >-
+      OEIS A375077 records the smallest witnesses for Erdős problem #396. The
+      compared theorem erdos_396_le_nine uses those smallest n for k = 1 through
+      9. The values were checked against https://oeis.org/A375077 on 28 November
+      2026 and agree with a(1) through a(9): 2, 2480, 8178, 45153, 3648841,
+      7979090, 101130029, 339949252, 1019547844. The OEIS index n starts at 1
+      and corresponds to k in the formalization. The k = 0 case uses the trivial
+      witness n = 2 and is not an A375077 term. Later terms, including
+      a(10) = 17609764994, are not compared here.
+    author_endorsement: not-contacted
 
 status:
   scope: >-
@@ -95,7 +122,7 @@ status:
       comparator_config: comparator.json
       literature_dependencies:
         - statement: Schinzel's Hypothesis H
-          source: "On some problems of the arithmetical theory of continuous iterations of real functions"
+          source: "Sur certaines hypothèses concernant les nombres premiers"
     - declaration: Erdos389396.erdos_396_of_schinzel_H_statement
       file: Challenge.lean
       sorry_count: 0
@@ -143,18 +170,21 @@ automation:
 
 fidelity:
   divergences: >-
-    The compared conditional theorems are new implications, not formalizations of
-    a previously published proof of #396 or #389. Hypothesis H is assumed in the
-    standard irreducible, positive-leading-coefficient, admissible form, and is
-    not proved. The k ≤ 9 witnesses formalize already-known computational values
-    (OEIS A375077) rather than claiming a new search result.
+    Priority of the implication Hypothesis H ⇒ #396 and #389 is unknown; it is
+    not claimed as a first presentation (see the literature-search note under
+    sources). Hypothesis H is assumed in the standard irreducible,
+    positive-leading-coefficient, admissible form, and is not proved. The k ≤ 9
+    witnesses formalize the already-known values a(1)–a(9) of OEIS A375077 rather
+    than claiming a new search result.
 
 review:
   status: unchecked
   notes: >-
     Statements and proofs were checked by the Lean kernel and by #print axioms
     (standard axioms only). No independent human mathematical refereeing of the
-    informal write-up has been carried out.
+    informal write-up has been carried out. Metadata was revised to qualify
+    priority as unknown, to cite the 1958 Schinzel–Sierpiński paper by DOI, and
+    to record OEIS A375077 as the source of the k ≤ 9 witnesses.
 
 alignment:
   namespace: Erdos389396

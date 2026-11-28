@@ -16,6 +16,18 @@ def SchinzelHypothesisH : Prop :=
 **This is not a proof of either problem.** Hypothesis H is itself an open conjecture. Both
 Erdős problems remain open.
 
+Hypothesis H is the conjecture of A. Schinzel and W. Sierpiński, *Sur certaines
+hypothèses concernant les nombres premiers*, Acta Arithmetica 4 (1958), 185–208,
+[doi:10.4064/aa-4-3-185-208](https://doi.org/10.4064/aa-4-3-185-208).
+
+Priority of the implication “Hypothesis H ⇒ #396 and #389” is unknown; it is not
+claimed as a first presentation. A literature search on 28 November 2026 covered
+the discussion threads at [erdosproblems.com/389](https://www.erdosproblems.com/389)
+and [erdosproblems.com/396](https://www.erdosproblems.com/396), Ulas (*Int. J. Number
+Theory*, 2013, including the Schinzel appendix), the Plasma Erdős wiki at
+[erdosproblems.ai](https://erdosproblems.ai), Balog–Wooley (1998), and web and arXiv
+searches. No prior statement of that implication was found.
+
 ## Main theorems (namespace `Erdos389Proofs`)
 
 | Theorem | File | Statement |
@@ -29,7 +41,7 @@ Unconditional results proved along the way:
 
 * `erdos_396_zero_through_two`: #396 has infinitely many solutions `n` for `k = 0, 1, 2`.
 * `erdos_389_one_through_seven_infinitely_many`: #389 has infinitely many solutions `k` for each `1 ≤ n ≤ 7` (plus kernel-checked witnesses for `n ≤ 21`, see the paper). This range is far behind what has been computed elsewhere (see the discussion at erdosproblems.com/389); it is only here for completeness.
-* `Erdos396.Witnesses.erdos_396_le_nine` (`Erdos396Witnesses.lean`): the exact statement of `Erdos396.erdos_396` for every `k ≤ 9`, by kernel-checked certificates (`decide +kernel`, no `native_decide`). The witnesses `n` are the smallest ones, found by computer search (OEIS A375077); `n = 2, 2480, 8178, 45153, 3648841, 7979090, 101130029, 339949252, 1019547844` for `k = 1..9` (and `k = 0`). These values were already known computationally; the new part is only the Lean check. No witness for `k = 10` was found up to 3·10⁹.
+* `Erdos396.Witnesses.erdos_396_le_nine` (`Erdos396Witnesses.lean`): the exact statement of `Erdos396.erdos_396` for every `k ≤ 9`, by kernel-checked certificates (`decide +kernel`, no `native_decide`). The witnesses `n` for `k = 1..9` are the smallest ones and agree with `a(1)` through `a(9)` of [OEIS A375077](https://oeis.org/A375077), checked on 28 November 2026: `2, 2480, 8178, 45153, 3648841, 7979090, 101130029, 339949252, 1019547844`. The `k = 0` case uses the trivial witness `n = 2`, which is not an A375077 term (the sequence is indexed from 1). These values were already known computationally; the new part is only the Lean check. No witness for `k = 10` was found in this formalization's search up to 3·10⁹ (OEIS later records `a(10) = 17609764994`).
 * `erdos_396_large_prime_barrier`: any solution `(k, n)` of #396 has `p² ≤ 2n` for every prime `p > 2k` dividing some `n - i`.
 
 The reduction #396 ⇒ #389 is due to Terence Tao (see the discussion at

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos389396.erdos_396_of_schinzel_H",
+    "Erdos389396.erdos_396_of_schinzel_H_statement",
+    "Erdos389396.erdos_389_of_schinzel_H",
+    "Erdos389396.erdos_389_of_schinzel_H_statement",
+    "Erdos389396.erdos_396_zero_through_two",
+    "Erdos389396.erdos_396_le_nine"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

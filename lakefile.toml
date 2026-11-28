@@ -1,5 +1,5 @@
 name = "erdos_389_396_hypothesis_h"
-defaultTargets = ["Erdos389396"]
+defaultTargets = ["Challenge", "Solution", "Erdos389396"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -14,3 +14,15 @@ rev = "f606af160664c5a10952e9a957b100a1cd45bbeb"
 [[lean_lib]]
 name = "Erdos389396"
 globs = ["Erdos389396.+"]
+
+
+[[lean_lib]]
+name = "Challenge"
+globs = ["Challenge"]
+[lean_lib.leanOptions]
+warn.sorry = false
+
+[[lean_lib]]
+name = "Solution"
+globs = ["Solution"]
+

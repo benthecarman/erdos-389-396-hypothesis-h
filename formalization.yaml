@@ -1,0 +1,195 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Schinzel's Hypothesis H implies Erdős problems #396 and #389"
+  description: >-
+    Assuming Schinzel's Hypothesis H, Erdős problem #396 holds for every k, and
+    therefore so does Erdős problem #389: for every k there are infinitely many
+    n with n(n-1)⋯(n-k) dividing the central binomial coefficient C(2n, n), and
+    for every n ≥ 1 there are infinitely many k with n(n+1)⋯(n+k-1) dividing
+    (n+k)⋯(n+2k-1). This is a conditional implication, not a proof of either
+    open problem, since Hypothesis H is itself open. The argument uses Hypothesis H
+    to build arbitrarily long runs of consecutive integers N with N dividing
+    C(2N, N) and with enough base-p carries (Kummer) at the relevant primes,
+    from a non-cyclotomic Aurifeuillian-type polynomial family with exponents
+    in the style of Balog–Wooley. Unconditionally, #396 is proved for k = 0, 1, 2
+    with infinitely many n, and for every k ≤ 9 by kernel-checked witnesses
+    (the smallest such n, already known computationally as OEIS A375077).
+  authors:
+    - "Ben Carman"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ben Carman"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B65", "11N25", "11N32"]
+
+sources:
+  - title: "Schinzel's Hypothesis H implies Erdős problems #396 and #389"
+    type: original-proof
+    relationship: other
+    note: >-
+      The formalization is the first presentation of this conditional implication
+      and of the associated Lean proofs. It is not a solution of either Erdős
+      problem.
+  - title: "Erdős Problem #396"
+    authors:
+      - "Paul Erdős"
+      - "Ronald L. Graham"
+    contributors:
+      - name: "Thomas F. Bloom"
+        role: "problem-page editor"
+    id: "https://www.erdosproblems.com/396"
+    type: web discussion
+    relationship: background
+    note: The open problem whose statement is implied by Hypothesis H.
+    author_endorsement: not-contacted
+  - title: "Erdős Problem #389"
+    authors:
+      - "Paul Erdős"
+      - "Ernst G. Straus"
+    contributors:
+      - name: "Thomas F. Bloom"
+        role: "problem-page editor"
+    id: "https://www.erdosproblems.com/389"
+    type: web discussion
+    relationship: background
+    note: The second open problem, which follows from #396 by a reduction of Terence Tao.
+    author_endorsement: not-contacted
+  - title: "Terence Tao, reduction of Erdős problem #389 to #396"
+    authors:
+      - "Terence Tao"
+    id: "https://www.erdosproblems.com/forum/thread/396"
+    type: web discussion
+    location: "discussion thread for problem #396, March 2026"
+    relationship: background
+    note: Tao's observation that #396 implies #389 is used to transfer the conditional result.
+    author_endorsement: not-contacted
+  - title: "On some problems of the arithmetical theory of continuous iterations of real functions"
+    authors:
+      - "Andrzej Schinzel"
+      - "Wacław Sierpiński"
+    type: paper
+    relationship: background
+    note: Origin of Schinzel's Hypothesis H, assumed but not proved.
+    author_endorsement: n/a
+
+status:
+  scope: >-
+    Formalizes the implication from Schinzel's Hypothesis H to Erdős #396 and
+    #389, plus unconditional infinitude for #396 at k = 0, 1, 2 and kernel-checked
+    witnesses for #396 at k ≤ 9. Does not prove Hypothesis H and does not prove
+    either Erdős problem unconditionally in general. The unconditional range for
+    #389 formalized in the repository (infinitude for n ≤ 7) is not part of the
+    Comparator Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Erdos389396.erdos_396_of_schinzel_H
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+      literature_dependencies:
+        - statement: Schinzel's Hypothesis H
+          source: "On some problems of the arithmetical theory of continuous iterations of real functions"
+    - declaration: Erdos389396.erdos_396_of_schinzel_H_statement
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: Erdos389396.erdos_389_of_schinzel_H
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: Erdos389396.erdos_389_of_schinzel_H_statement
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: Erdos389396.erdos_396_zero_through_two
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: Erdos389396.erdos_396_le_nine
+      file: Challenge.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus", "Gemini"]
+      framework: Paseo
+      tool_setup: >-
+        AI-assisted interactive Lean 4 proof development under human direction,
+        with kernel checking and axiom audits.
+      cost:
+        hardware: local CPU workstation
+      prompting_notes: >-
+        Interactive sessions directed at formalizing the implication from
+        Schinzel's Hypothesis H to Erdős problems #396 and #389, and at
+        kernel-checked witnesses for small k.
+  notes: >-
+    The formalization was developed with substantial assistance from AI coding
+    agents. Every compared theorem is checked by the Lean kernel. The informal
+    write-up in PAPER_389_396.md has not been refereed.
+
+fidelity:
+  divergences: >-
+    The compared conditional theorems are new implications, not formalizations of
+    a previously published proof of #396 or #389. Hypothesis H is assumed in the
+    standard irreducible, positive-leading-coefficient, admissible form, and is
+    not proved. The k ≤ 9 witnesses formalize already-known computational values
+    (OEIS A375077) rather than claiming a new search result.
+
+review:
+  status: unchecked
+  notes: >-
+    Statements and proofs were checked by the Lean kernel and by #print axioms
+    (standard axioms only). No independent human mathematical refereeing of the
+    informal write-up has been carried out.
+
+alignment:
+  namespace: Erdos389396
+  statements:
+    - source: "Erdős problem #396, under Schinzel's Hypothesis H (infinitely many n)"
+      lean: Erdos389396.erdos_396_of_schinzel_H
+      module: Challenge
+      status: proved
+      note: Conditional on SchinzelHypothesisH; not a solution of #396.
+    - source: "Erdős problem #396, under Schinzel's Hypothesis H (existential form)"
+      lean: Erdos389396.erdos_396_of_schinzel_H_statement
+      module: Challenge
+      status: proved
+      note: Same type as formal-conjectures Erdos396.erdos_396, assuming H.
+    - source: "Erdős problem #389, under Schinzel's Hypothesis H (infinitely many k)"
+      lean: Erdos389396.erdos_389_of_schinzel_H
+      module: Challenge
+      status: proved
+      note: Conditional on SchinzelHypothesisH; uses Tao's #396 implies #389 reduction.
+    - source: "Erdős problem #389, under Schinzel's Hypothesis H (existential form)"
+      lean: Erdos389396.erdos_389_of_schinzel_H_statement
+      module: Challenge
+      status: proved
+      note: Same type as formal-conjectures Erdos389.erdos_389, assuming H.
+    - source: "Erdős problem #396 for k = 0, 1, 2, infinitely many n"
+      lean: Erdos389396.erdos_396_zero_through_two
+      module: Challenge
+      status: proved
+    - source: "Erdős problem #396 for k ≤ 9 (OEIS A375077 witnesses)"
+      lean: Erdos389396.erdos_396_le_nine
+      module: Challenge
+      status: proved
+      note: Lean kernel check of already-known computational witnesses.
+
+acknowledgements: >-
+  Problem statements follow the formal-conjectures project and the accounts at
+  erdosproblems.com. The reduction of #389 to #396 is due to Terence Tao. The
+  polynomial construction uses exponents in the style of Balog and Wooley.

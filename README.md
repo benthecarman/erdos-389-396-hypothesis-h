@@ -97,3 +97,13 @@ issues.
 
 Apache License 2.0 (see `LICENSE`, `NOTICE`). The Lean files keep the license header of the
 formal-conjectures project they were written against.
+
+
+## Palomar submission layout
+
+The repository root also contains the Palomar Challenge/Solution pair:
+
+- `Challenge.lean` — the auditable statements (Hypothesis H is assumed; the Erdős problems are not claimed solved)
+- `Solution.lean` — proofs of those statements, reducing to the modules above
+- `comparator.json` — declarations compared by Palomar
+- `formalization.yaml` — project metadata, including AI-assistance disclosure

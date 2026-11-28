@@ -4,4 +4,5 @@
 'Erdos389Proofs.erdos_389_of_schinzel_H_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos389Proofs.erdos_396_zero_through_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos389Proofs.erdos_396_large_prime_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos396.Witnesses.erdos_396_le_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos389Proofs.erdos_389_one_through_seven_infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]

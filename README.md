@@ -29,6 +29,7 @@ Unconditional results proved along the way:
 
 * `erdos_396_zero_through_two`: #396 has infinitely many solutions `n` for `k = 0, 1, 2`.
 * `erdos_389_one_through_seven_infinitely_many`: #389 has infinitely many solutions `k` for each `1 ≤ n ≤ 7` (plus kernel-checked witnesses for `n ≤ 21`, see the paper). This range is far behind what has been computed elsewhere (see the discussion at erdosproblems.com/389); it is only here for completeness.
+* `Erdos396.Witnesses.erdos_396_le_nine` (`Erdos396Witnesses.lean`): the exact statement of `Erdos396.erdos_396` for every `k ≤ 9`, by kernel-checked certificates (`decide +kernel`, no `native_decide`). The witnesses `n` are the smallest ones, found by computer search (OEIS A375077); `n = 2, 2480, 8178, 45153, 3648841, 7979090, 101130029, 339949252, 1019547844` for `k = 1..9` (and `k = 0`). These values were already known computationally; the new part is only the Lean check. No witness for `k = 10` was found up to 3·10⁹.
 * `erdos_396_large_prime_barrier`: any solution `(k, n)` of #396 has `p² ≤ 2n` for every prime `p > 2k` dividing some `n - i`.
 
 The reduction #396 ⇒ #389 is due to Terence Tao (see the discussion at
@@ -63,7 +64,7 @@ and Mathlib (`v4.33.1`) are pinned by `lean-toolchain` and `lake-manifest.json`.
 
 ```
 lake exe cache get      # optional: prebuilt Mathlib
-lake build              # builds the 9 modules in Erdos389396/ (about 6 minutes on 2 threads after Mathlib)
+lake build              # builds the 10 modules in Erdos389396/ (about 6 minutes on 2 threads after Mathlib)
 lake env lean CheckAxioms.lean
 ```
 
@@ -85,6 +86,7 @@ Erdos389396/Erdos389Schinzel.lean       Balog-Wooley cyclotomic families and Hyp
 Erdos389396/Erdos389Aurifeuillian.lean  non-cyclotomic Aurifeuillian family; Theorem A; #389 from H
 Erdos389396/Erdos396Transfer.lean       small primes at the top of an Aurifeuillian run (transfer lemmas)
 Erdos389396/Erdos396.lean               #396 from H; k = 0,1,2; large-prime barrier
+Erdos389396/Erdos396Witnesses.lean      #396 for k <= 9 via kernel-checked certificates
 ```
 
 ## Provenance and license

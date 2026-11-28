@@ -1,0 +1,6 @@
+Files in Erdos389396/ are part of a formalization written against the statements in
+https://github.com/google-deepmind/formal-conjectures (Copyright The Formal Conjectures
+Authors, Apache License 2.0), and keep that project's license header. This repository
+depends on formal-conjectures as a Lake package pinned at commit
+f606af160664c5a10952e9a957b100a1cd45bbeb; none of its files are modified or copied here.
+The problem statements (Erdos389.erdos_389, Erdos396.erdos_396) come from that package.

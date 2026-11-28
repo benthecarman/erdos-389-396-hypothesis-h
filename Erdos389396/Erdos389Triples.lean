@@ -48,7 +48,6 @@ namespace Erdos389Proofs
 /-- Explicit instantiation of the `Erdos389.erdos_389` product-divisibility predicate at `n = 4`:
 there exist infinitely many `k` such that
 `∏ i ∈ Finset.range k, (4 + i) ∣ ∏ i ∈ Finset.range k, (4 + k + i)`. -/
-@[category research solved, AMS 11]
 theorem erdos_389_four_infinitely_many_explicit :
     ∀ k₀ : ℕ, ∃ k ≥ k₀,
       ∏ i ∈ Finset.range k, (4 + i) ∣ ∏ i ∈ Finset.range k, (4 + k + i) :=
@@ -57,7 +56,6 @@ theorem erdos_389_four_infinitely_many_explicit :
 /-- Explicit instantiation of the `Erdos389.erdos_389` product-divisibility predicate at `n = 5`:
 there exist infinitely many `k` such that
 `∏ i ∈ Finset.range k, (5 + i) ∣ ∏ i ∈ Finset.range k, (5 + k + i)`. -/
-@[category research solved, AMS 11]
 theorem erdos_389_five_infinitely_many_explicit :
     ∀ k₀ : ℕ, ∃ k ≥ k₀,
       ∏ i ∈ Finset.range k, (5 + i) ∣ ∏ i ∈ Finset.range k, (5 + k + i) :=
@@ -65,7 +63,6 @@ theorem erdos_389_five_infinitely_many_explicit :
 
 /-- Direct instantiation of the exact `Erdos389.erdos_389` predicate for `n = 4` and `n = 5`
 (with `k ≥ 1`). -/
-@[category research solved, AMS 11]
 theorem erdos_389_four_and_five :
     ∀ n : ℕ, (n = 4 ∨ n = 5) →
       ∃ k ≥ 1, ∏ i ∈ Finset.range k, (n + i) ∣ ∏ i ∈ Finset.range k, (n + k + i) := by
@@ -77,7 +74,6 @@ theorem erdos_389_four_and_five :
 
 /-- General Abel summation norm bound for a complex sequence with bounded partial sums weighted
 by a nonnegative antitone real sequence on `Ioc N M` (`N < M`). -/
-@[category API, AMS 11]
 private lemma norm_sum_abel_Ioc_le {a : ℕ → ℂ} {w : ℕ → ℝ} {B : ℝ} {N M : ℕ}
     (hNM : N < M) (_hB : 0 ≤ B)
     (hS : ∀ k : ℕ, ‖∑ m ∈ Finset.Icc 1 k, a m‖ ≤ B)
@@ -166,7 +162,6 @@ private lemma norm_sum_abel_Ioc_le {a : ℕ → ℂ} {w : ℕ → ℝ} {B : ℝ}
     _ = 2 * B * w (N + 1) := by ring
 
 /-- Partial sums of a non-trivial Dirichlet character `χ ≠ 1` modulo `q ≥ 1` are bounded by `q`. -/
-@[category API, AMS 11]
 private lemma norm_sum_dirichlet_le {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q}
     (hχ : χ ≠ 1) (N : ℕ) :
     ‖∑ m ∈ Finset.Icc 1 N, χ m‖ ≤ (q : ℝ) := by
@@ -221,7 +216,6 @@ private lemma norm_sum_dirichlet_le {q : ℕ} [NeZero q] {χ : DirichletCharacte
 
 /-- Uniform partial-summation tail bound for `L(1, χ)` when `χ ≠ 1` mod `q ≥ 1`:
 `‖L(1, χ) - ∑_{1 ≤ m ≤ N} χ(m) / m‖ ≤ 2 q / N` for all `N ≥ 1`. -/
-@[category API, AMS 11]
 private lemma norm_LFunction_one_sub_partialSum_le {q : ℕ} [NeZero q]
     {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) {N : ℕ} (hN : 1 ≤ N) :
     ‖DirichletCharacter.LFunction χ 1 - ∑ m ∈ Finset.Icc 1 N, χ m / (m : ℂ)‖ ≤
@@ -340,7 +334,6 @@ private lemma norm_LFunction_one_sub_partialSum_le {q : ℕ} [NeZero q]
   exact hreal σ hσ
 
 /-- For `χ ≠ 1` mod `q ≥ 1`, `‖∑_{1 ≤ n ≤ N} χ(n) log(n) / n‖ ≤ 3 q`. -/
-@[category API, AMS 11]
 private lemma norm_sum_dirichlet_log_div_le {q : ℕ} [NeZero q]
     {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) (N : ℕ) :
     ‖∑ n ∈ Finset.Icc 1 N, χ n * ((Real.log (n : ℝ) / (n : ℝ) : ℝ) : ℂ)‖ ≤ 3 * (q : ℝ) := by
@@ -415,7 +408,6 @@ private lemma norm_sum_dirichlet_log_div_le {q : ℕ} [NeZero q]
 
 /-- Key Mertens-in-AP lemma: for every non-trivial character `χ ≠ 1` modulo `q ≥ 1`,
 `∑_{1 ≤ d ≤ N} χ(d) Λ(d) / d` is uniformly bounded in `N`. -/
-@[category API, AMS 11]
 private lemma norm_sum_dirichlet_vonMangoldt_div_le {q : ℕ} [NeZero q]
     {χ : DirichletCharacter ℂ q} (hχ : χ ≠ 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, 1 ≤ N →
@@ -588,7 +580,6 @@ private lemma norm_sum_dirichlet_vonMangoldt_div_le {q : ℕ} [NeZero q]
     _ ≤ 3 * (q : ℝ) + 24 * (q : ℝ) := add_le_add (norm_sum_dirichlet_log_div_le hχ N) hErr
 
 /-- Total contribution of higher prime powers `p^k` (`k ≥ 2`) to `∑_{d ≤ N} Λ(d) / d` is at most `8`. -/
-@[category API, AMS 11]
 private lemma sum_vonMangoldt_nonprime_div_le (N : ℕ) :
     ∑ d ∈ (Finset.Icc 1 N).filter (fun d => ¬ d.Prime),
       ArithmeticFunction.vonMangoldt d / (d : ℝ) ≤ 8 := by
@@ -795,7 +786,6 @@ open scoped Classical in
 /-- Mertens' First Theorem in Arithmetic Progressions: for every modulus `q ≥ 1` and unit
 `a : ZMod q`, there exists `C ≥ 0` such that for all `N ≥ 1`,
 `|∑_{p ≤ N, p prime, p ≡ a (mod q)} log p / p - log N / φ(q)| ≤ C`. -/
-@[category API, AMS 11]
 theorem mertens_first_ap_bounds {q : ℕ} [NeZero q] {a : ZMod q} (ha : IsUnit a) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, 1 ≤ N →
       |(∑ p ∈ (Finset.Icc (1 : ℕ) N).filter (fun p : ℕ => p.Prime ∧ (p : ZMod q) = a),
@@ -872,8 +862,8 @@ theorem mertens_first_ap_bounds {q : ℕ} [NeZero q] {a : ZMod q} (ha : IsUnit a
     apply Finset.sum_congr rfl
     intro d _
     by_cases hu : IsUnit (d : ZMod q)
-    · rw [MulChar.one_apply hu, one_mul, if_pos hu]
-    · rw [MulChar.map_nonunit _ hu, zero_mul, if_neg hu]
+    · rw [MulChar.one_apply hu, one_mul, ite_eq_left hu]
+    · rw [MulChar.map_nonunit _ hu, zero_mul, ite_eq_right hu]
   -- Step 3: Compare S_triv with Real.log N: |S_triv - Real.log N| ≤ 9 + 8 + C_divq
   have htriv_diff : |S_triv - Real.log (N : ℝ)| ≤ 9 + 8 + C_divq := by
     set S_all : ℝ := ∑ d ∈ Finset.Icc 1 N, ArithmeticFunction.vonMangoldt d / (d : ℝ)
@@ -1023,7 +1013,6 @@ open scoped Classical in
 /-- Mertens' Second Theorem (upper bound) in Arithmetic Progressions: for every modulus `q ≥ 1`
 and unit `a : ZMod q`, there exists `C ≥ 0` such that for all `2 ≤ A ≤ B`,
 `∑_{p ∈ (A, B] prime, p ≡ a (mod q)} 1 / p ≤ (1 / φ(q)) * log(log B / log A) + C / log A`. -/
-@[category API, AMS 11]
 theorem mertens_second_ap_upper {q : ℕ} [NeZero q] {a : ZMod q} (ha : IsUnit a) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {A B : ℕ}, 2 ≤ A → A ≤ B →
       ∑ p ∈ (Finset.Ioc (A : ℕ) B).filter (fun p : ℕ => p.Prime ∧ (p : ZMod q) = a), (1 : ℝ) / (p : ℝ) ≤
@@ -1234,19 +1223,16 @@ def tripN2 (x : ℕ) : ℕ := x * (210 * x - 29)
 /-- Third element of the consecutive triple: `N₃(x) = (14x - 1)(15x - 1) = 210x² - 29x + 1`. -/
 def tripN3 (x : ℕ) : ℕ := (14 * x - 1) * (15 * x - 1)
 
-@[category API, AMS 11]
 private lemma tripN1_add_one {x : ℕ} (hx : 1 ≤ x) : tripN1 x + 1 = tripN2 x := by
   unfold tripN1 tripN2
   zify [show 1 ≤ 6 * x by omega, show 29 ≤ 210 * x by omega]
   ring
 
-@[category API, AMS 11]
 private lemma tripN2_add_one {x : ℕ} (hx : 1 ≤ x) : tripN2 x + 1 = tripN3 x := by
   unfold tripN2 tripN3
   zify [show 29 ≤ 210 * x by omega, show 1 ≤ 14 * x by omega, show 1 ≤ 15 * x by omega]
   ring
 
-@[category API, AMS 11]
 private lemma trip_mod1800 {x : ℕ} (hx : 1 ≤ x) (h1800 : x % 1800 = 898) :
     1800 ∣ tripN3 x + 1 ∧
     ¬ 2 ∣ tripN1 x ∧ 2 ∣ tripN2 x ∧ ¬ 4 ∣ tripN2 x ∧ ¬ 2 ∣ tripN3 x ∧
@@ -1309,7 +1295,6 @@ private lemma trip_mod1800 {x : ℕ} (hx : 1 ≤ x) (h1800 : x % 1800 = 898) :
 
 /-- If `1800 ∣ M + 1` and `M > m` with `m ∈ {5, 6}`, then `Erdos389AtPrime m (M - m) p` holds
 for all primes `p ≤ m` (namely `p = 2, 3, 5`). -/
-@[category API, AMS 11]
 private lemma erdos389AtPrime_small_of_dvd_1800 {m M : ℕ} (hm : m = 5 ∨ m = 6) (hMm : m < M)
     (h1800 : 1800 ∣ M + 1) :
     ∀ p : ℕ, p.Prime → p ≤ m → Erdos389AtPrime m (M - m) p := by
@@ -1397,7 +1382,6 @@ private lemma erdos389AtPrime_small_of_dvd_1800 {m M : ℕ} (hm : m = 5 ∨ m = 
 
 /-- For every prime `p ≥ 7`, there exists `r` with `1 ≤ r < p` such that `p` divides none of
 `tripN1 r`, `tripN2 r`, `tripN3 r`. -/
-@[category API, AMS 11]
 private lemma exists_good_residue_trip_mod_prime {p : ℕ} (hp : p.Prime) (hp7 : 7 ≤ p) :
     ∃ r : ℕ, 1 ≤ r ∧ r < p ∧ ¬ p ∣ tripN1 r ∧ ¬ p ∣ tripN2 r ∧ ¬ p ∣ tripN3 r := by
   have : Fact p.Prime := ⟨hp⟩
@@ -1495,7 +1479,6 @@ private lemma exists_good_residue_trip_mod_prime {p : ℕ} (hp : p.Prime) (hp7 :
 /-- Chinese Remainder Theorem construction of an arithmetic progression `x ≡ r₀ (mod Q₀)`
 with `1800 ∣ Q₀`, `r₀ % 1800 = 898`, all prime factors of `Q₀` at most `P₀`, and
 `p ∤ tripN1 x`, `p ∤ tripN2 x`, `p ∤ tripN3 x` for every prime `7 ≤ p ≤ P₀`. -/
-@[category API, AMS 11]
 private lemma exists_small_prime_avoidance_ap_trip (P₀ : ℕ) (hP₀ : 7 ≤ P₀) :
     ∃ Q₀ r₀ : ℕ, 1800 ∣ Q₀ ∧ 1 ≤ Q₀ ∧ r₀ < Q₀ ∧ 1 ≤ r₀ ∧ r₀ % 1800 = 898 ∧
       (∀ p : ℕ, p.Prime → p ∣ Q₀ → p ≤ P₀) ∧
@@ -1609,7 +1592,6 @@ private lemma exists_small_prime_avoidance_ap_trip (P₀ : ℕ) (hP₀ : 7 ≤ P
 /-- Unified large-prime auto-pass criterion: if `N = (r * x + u) * (s * x + v)` with
 `r * x + u = p * a`, `Δ = r * v - s * u`, `m = (s * a^2) % r`, `r < 2 * m`, and
 `2 * |Δ| * a ≤ p`, then `p ≤ 2 * ((N / p) % p)`. -/
-@[category API, AMS 11]
 private lemma auto_pass_of_linear_quad {p N r s x a : ℕ} {u v : ℤ}
     (hp : p.Prime) (hr : 1 ≤ r)
     (hpa : (r : ℤ) * (x : ℤ) + u = (p : ℤ) * (a : ℤ))
@@ -1698,7 +1680,6 @@ private lemma auto_pass_of_linear_quad {p N r s x a : ℕ} {u v : ℤ}
 
 /-- Carmichael-12 congruence reduction: if `r ≥ 1`, `((p % r) ^ 12) % r = 1`, `u^2 ≡ 1 (mod r)`,
 and `p * a ≡ u (mod r)`, then `(s * a^2) % r = (s * (p % r)^10) % r`. -/
-@[category API, AMS 11]
 private lemma sq_mod_eq_pow10_of_carmichael12 {p a r s : ℕ} {u : ℤ} [NeZero r]
     (hp12 : ((p % r) ^ 12) % r = 1)
     (hu2 : ((u ^ 2 : ℤ) : ZMod r) = 1)
@@ -1733,36 +1714,30 @@ private def failMod210 : Finset ℕ :=
 /-- Failing residue classes mod `14` for Factor 4 (`14x - 1`). -/
 private def failMod14 : Finset ℕ := {1, 13}
 
-@[category API, AMS 11]
 private lemma carmichael12_check_6 :
     ∀ p₀ : Fin 6, Nat.gcd p₀.val 6 = 1 → (p₀.val ^ 12) % 6 = 1 ∧ 6 < 2 * ((35 * p₀.val ^ 10) % 6) := by
   decide
 
-@[category API, AMS 11]
 private lemma carmichael12_check_35 :
     ∀ p₀ : Fin 35, Nat.gcd p₀.val 35 = 1 →
       (p₀.val ^ 12) % 35 = 1 ∧ (p₀.val ∉ failMod35 → 35 < 2 * ((6 * p₀.val ^ 10) % 35)) := by
   decide
 
-@[category API, AMS 11]
 private lemma carmichael12_check_210 :
     ∀ p₀ : Fin 210, Nat.gcd p₀.val 210 = 1 →
       (p₀.val ^ 12) % 210 = 1 ∧ (p₀.val ∉ failMod210 → 210 < 2 * ((1 * p₀.val ^ 10) % 210)) := by
   decide +kernel
 
-@[category API, AMS 11]
 private lemma carmichael12_check_14 :
     ∀ p₀ : Fin 14, Nat.gcd p₀.val 14 = 1 →
       (p₀.val ^ 12) % 14 = 1 ∧ (p₀.val ∉ failMod14 → 14 < 2 * ((15 * p₀.val ^ 10) % 14)) := by
   decide
 
-@[category API, AMS 11]
 private lemma carmichael12_check_15 :
     ∀ p₀ : Fin 15, Nat.gcd p₀.val 15 = 1 → (p₀.val ^ 12) % 15 = 1 ∧ 15 < 2 * ((14 * p₀.val ^ 10) % 15) := by
   decide
 
 /-- Helper: if `p.Prime` and `r < p` (`1 ≤ r`), then `Nat.gcd (p % r) r = 1`. -/
-@[category API, AMS 11]
 private lemma gcd_mod_eq_one_of_prime_gt {p r : ℕ} (hp : p.Prime) (hr1 : 1 ≤ r) (hrp : r < p) :
     Nat.gcd (p % r) r = 1 := by
   have hcop : Nat.Coprime p r := hp.coprime_iff_not_dvd.mpr fun h =>
@@ -1774,7 +1749,6 @@ private lemma gcd_mod_eq_one_of_prime_gt {p r : ℕ} (hp : p.Prime) (hr1 : 1 ≤
 
 /-- Large-prime auto-pass for Factor 0 (`6x - 1`, `N₁`): passes for 100% of primes `p > 2000`
 with `13000 * x < p^2`. -/
-@[category API, AMS 11]
 private lemma trip_auto_pass_0 {p x : ℕ} (hp : p.Prime) (hp2000 : 2000 < p) (hx : 1 ≤ x)
     (hdvd : p ∣ 6 * x - 1) (hp2 : 13000 * x < p ^ 2) :
     ∃ j ≥ 1, p ^ j ≤ 2 * ((tripN1 x / p) % p ^ j) := by
@@ -1806,7 +1780,6 @@ private lemma trip_auto_pass_0 {p x : ℕ} (hp : p.Prime) (hp2000 : 2000 < p) (h
 
 /-- Large-prime auto-pass for Factor 1 (`35x + 1`, `N₁`): passes for every prime `p > 2000`
 with `13000 * x < p^2` and `p % 35 ∉ failMod35`. -/
-@[category API, AMS 11]
 private lemma trip_auto_pass_1 {p x : ℕ} (hp : p.Prime) (hp2000 : 2000 < p) (hx : 1 ≤ x)
     (hdvd : p ∣ 35 * x + 1) (hp2 : 13000 * x < p ^ 2) (hres : p % 35 ∉ failMod35) :
     ∃ j ≥ 1, p ^ j ≤ 2 * ((tripN1 x / p) % p ^ j) := by
@@ -1837,7 +1810,6 @@ private lemma trip_auto_pass_1 {p x : ℕ} (hp : p.Prime) (hp2000 : 2000 < p) (h
 
 /-- Large-prime auto-pass for Factor 2 (`x`, `N₂`): passes for 100% of primes `p > 2000`
 with `13000 * x < p^2`. -/
-@[category API, AMS 11]
 private lemma trip_auto_pass_2 {p x : ℕ} (hp : p.Prime) (hp2000 : 2000 < p) (hx : 1 ≤ x)
     (hdvd : p ∣ x) (hp2 : 13000 * x < p ^ 2) :
     ∃ j ≥ 1, p ^ j ≤ 2 * ((tripN2 x / p) % p ^ j) := by
@@ -1871,7 +1843,6 @@ private lemma trip_auto_pass_2 {p x : ℕ} (hp : p.Prime) (hp2000 : 2000 < p) (h
 
 /-- Large-prime auto-pass for Factor 3 (`210x - 29`, `N₂`): passes for every prime `p > 2000`
 with `13000 * x < p^2` and `p % 210 ∉ failMod210`. -/
-@[category API, AMS 11]
 private lemma trip_auto_pass_3 {p x : ℕ} (hp : p.Prime) (hp2000 : 2000 < p) (hx : 1 ≤ x)
     (hdvd : p ∣ 210 * x - 29) (hp2 : 13000 * x < p ^ 2) (hres : p % 210 ∉ failMod210) :
     ∃ j ≥ 1, p ^ j ≤ 2 * ((tripN2 x / p) % p ^ j) := by
@@ -1903,7 +1874,6 @@ private lemma trip_auto_pass_3 {p x : ℕ} (hp : p.Prime) (hp2000 : 2000 < p) (h
 
 /-- Large-prime auto-pass for Factor 4 (`14x - 1`, `N₃`): passes for every prime `p > 2000`
 with `13000 * x < p^2` and `p % 14 ∉ failMod14`. -/
-@[category API, AMS 11]
 private lemma trip_auto_pass_4 {p x : ℕ} (hp : p.Prime) (hp2000 : 2000 < p) (hx : 1 ≤ x)
     (hdvd : p ∣ 14 * x - 1) (hp2 : 13000 * x < p ^ 2) (hres : p % 14 ∉ failMod14) :
     ∃ j ≥ 1, p ^ j ≤ 2 * ((tripN3 x / p) % p ^ j) := by
@@ -1936,7 +1906,6 @@ private lemma trip_auto_pass_4 {p x : ℕ} (hp : p.Prime) (hp2000 : 2000 < p) (h
 
 /-- Large-prime auto-pass for Factor 5 (`15x - 1`, `N₃`): passes for 100% of primes `p > 2000`
 with `13000 * x < p^2`. -/
-@[category API, AMS 11]
 private lemma trip_auto_pass_5 {p x : ℕ} (hp : p.Prime) (hp2000 : 2000 < p) (hx : 1 ≤ x)
     (hdvd : p ∣ 15 * x - 1) (hp2 : 13000 * x < p ^ 2) :
     ∃ j ≥ 1, p ^ j ≤ 2 * ((tripN3 x / p) % p ^ j) := by
@@ -1968,7 +1937,6 @@ private lemma trip_auto_pass_5 {p x : ℕ} (hp : p.Prime) (hp2000 : 2000 < p) (h
   exact auto_pass_of_linear_quad hp (by norm_num) hpa hN (by rw [hm_eq]; exact hchk.2) hdelta
 
 /-- Bridge from `NoCarryUpTo` failure to `CentralBinomDvdSet` (local copy). -/
-@[category API, AMS 11]
 private lemma trip_mem_centralBinomDvdSet_of_exists_carry {N : ℕ} (hN : 1 ≤ N)
     (hsqf : ∀ p : ℕ, p.Prime → ¬ p ^ 2 ∣ N)
     (hcarry : ∀ p : ℕ, p.Prime → p ∣ N → ∃ j ≥ 1, p ^ j ≤ 2 * ((N / p) % p ^ j)) :
@@ -1997,7 +1965,6 @@ private lemma trip_mem_centralBinomDvdSet_of_exists_carry {N : ℕ} (hN : 1 ≤ 
         _ = 2 * (a + 1) * p ^ (j + 1) := by rw [pow_succ']; ring
 
 /-- Every even positive integer `N` with `2 ∣ N` automatically has a base-2 carry for `N / 2`. -/
-@[category API, AMS 11]
 private lemma trip_exists_carry_two {N : ℕ} (hN : 2 ≤ N) (h2 : 2 ∣ N) :
     ∃ j ≥ 1, 2 ^ j ≤ 2 * ((N / 2) % 2 ^ j) := by
   set u := N / 2
@@ -2045,7 +2012,6 @@ open scoped Classical in
 for `t ∈ Ico T (2 * T)` divisible by `p > 2000` at factor `i : Fin 6`, the quotient
 `val(x(t)) / p` runs along `F(k) = (210 * Q₀^2) * p * k^2 + B * k + C` for `k < T / p + 1`
 with `¬ p ∣ 2 * (210 * Q₀^2)` and `¬ p ∣ B`. -/
-@[category API, AMS 11]
 private lemma trip_factor_ap_quad_param {Q₀ r₀ T p : ℕ} (hp : p.Prime) (hp2000 : 2000 < p)
     (hpQ : ¬ p ∣ Q₀) (hr1 : 1 ≤ r₀) (_hT : 1 ≤ T)
     (i : Fin 6) :
@@ -2274,7 +2240,6 @@ private lemma trip_factor_ap_quad_param {Q₀ r₀ T p : ℕ} (hp : p.Prime) (hp
 
 /-- Sum of `1 / p` over primes `p ∈ (A, B]` whose residue mod `q` lies in a finite set `R` of
 reduced residues (`r < q` and `Nat.Coprime r q`). -/
-@[category API, AMS 11]
 private lemma mertens_second_ap_set_upper {q : ℕ} [NeZero q] (R : Finset ℕ)
     (hR : ∀ r ∈ R, r < q ∧ Nat.Coprime r q) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -2328,7 +2293,6 @@ private lemma mertens_second_ap_set_upper {q : ℕ} [NeZero q] (R : Finset ℕ)
           C₂ / Real.log (A : ℝ)) := by ring
     linarith
 
-@[category API, AMS 11]
 private lemma trip_sum_inv_sq_Ioc_le {a b : ℕ} (ha : 1 ≤ a) :
     ∑ k ∈ Finset.Ioc a b, (1 : ℝ) / ((k : ℝ) ^ 2) ≤ 1 / (a : ℝ) := by
   by_cases hab : b ≤ a
@@ -2367,7 +2331,6 @@ private lemma trip_sum_inv_sq_Ioc_le {a b : ℕ} (ha : 1 ≤ a) :
         have : (0 : ℝ) ≤ 1 / (b : ℝ) := by positivity
         linarith
 
-@[category API, AMS 11]
 private lemma trip_sum_inv_mul_sqrt_Ioc_le {a b : ℕ} (ha : 1 ≤ a) :
     ∑ k ∈ Finset.Ioc a b, (1 : ℝ) / ((k : ℝ) * Real.sqrt (k : ℝ)) ≤ 2 / Real.sqrt (a : ℝ) := by
   by_cases hab : b ≤ a
@@ -2438,7 +2401,6 @@ private lemma trip_sum_inv_mul_sqrt_Ioc_le {a b : ℕ} (ha : 1 ≤ a) :
 open scoped Classical in
 /-- Count of `t ∈ Ico T (2 * T)` for which some prime `p > P₀` (`P₀ ≥ 2000`) satisfies
 `p^2 ∣ tripN1 (Q₀ * t + r₀)`, `p^2 ∣ tripN2 (Q₀ * t + r₀)`, or `p^2 ∣ tripN3 (Q₀ * t + r₀)`. -/
-@[category API, AMS 11]
 private lemma trip_card_badSquares_le {Q₀ r₀ P₀ T : ℕ} (hP₀ : 2000 ≤ P₀) (hQ1 : 1 ≤ Q₀)
     (hr1 : 1 ≤ r₀) (hrQ : r₀ < Q₀) (hT : 1 ≤ T)
     (hQdvd : ∀ p : ℕ, p.Prime → p ∣ Q₀ → p ≤ P₀) :
@@ -2647,7 +2609,6 @@ private lemma trip_card_badSquares_le {Q₀ r₀ P₀ T : ℕ} (hP₀ : 2000 ≤
     _ = 6 * ((T : ℝ) / (P₀ : ℝ) + Real.sqrt (421 * (Q₀ : ℝ) * (T : ℝ))) := by simp; ring
 
 /-- Trivial bound on `tripBadFactorSet`: at most `T / p + 1` elements. -/
-@[category API, AMS 11]
 private lemma trip_card_badFactorSet_trivial {Q₀ r₀ T p : ℕ} (hp : p.Prime) (hp2000 : 2000 < p)
     (hpQ : ¬ p ∣ Q₀) (hr1 : 1 ≤ r₀) (hT : 1 ≤ T) (i : Fin 6) :
     ((tripBadFactorSet Q₀ r₀ T i p).card : ℝ) ≤ (T : ℝ) / (p : ℝ) + 1 := by
@@ -2666,7 +2627,6 @@ private lemma trip_card_badFactorSet_trivial {Q₀ r₀ T p : ℕ} (hp : p.Prime
     linarith
 
 /-- Hensel bound on `tripBadFactorSet` for any `D ≥ 1` with `p > 2000`. -/
-@[category API, AMS 11]
 private lemma trip_card_badFactorSet_hensel {Q₀ r₀ T p : ℕ} (hp : p.Prime) (hp2000 : 2000 < p)
     (hpQ : ¬ p ∣ Q₀) (hr1 : 1 ≤ r₀) (hT : 1 ≤ T) (i : Fin 6) (D : ℕ) :
     ((tripBadFactorSet Q₀ r₀ T i p).card : ℝ) ≤
@@ -2713,20 +2673,17 @@ private lemma trip_card_badFactorSet_hensel {Q₀ r₀ T p : ℕ} (hp : p.Prime)
       rw [pow_succ']; field_simp [hp_ne]
     linarith
 
-@[category API, AMS 11]
 private lemma trip_poly3_le_exp {x : ℝ} (hx : 0 ≤ x) :
     1 + x + x ^ 2 / 2 + x ^ 3 / 6 ≤ Real.exp x := by
   have h := Real.sum_le_exp_of_nonneg hx 4
   simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, Nat.factorial] at h
   norm_num at h; linarith
 
-@[category API, AMS 11]
 private lemma trip_log_le_of_poly3 {y x : ℝ} (hy : 0 < y) (hx : 0 ≤ x)
     (h : y ≤ 1 + x + x ^ 2 / 2 + x ^ 3 / 6) : Real.log y ≤ x := by
   have h2 := Real.log_le_log hy (h.trans (trip_poly3_le_exp hx))
   rwa [Real.log_exp] at h2
 
-@[category API, AMS 11]
 private lemma trip_sum_Icc_pow_le {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (m n : ℕ) :
     ∑ k ∈ Finset.Icc m n, r ^ k ≤ r ^ m / (1 - r) := by
   by_cases hmn : n < m
@@ -2750,7 +2707,6 @@ private lemma trip_sum_Icc_pow_le {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (m n :
   have h2 := mul_le_mul_of_nonneg_left h1 (pow_nonneg hr0 m)
   linarith [show r ^ m * (1 / (1 - r)) = r ^ m / (1 - r) by ring]
 
-@[category API, AMS 11]
 private lemma trip_linear_mul_half_pow_le (k : ℕ) :
     ((k + 2 : ℕ) : ℝ) * (501 / 1000 : ℝ) ^ k ≤ 2 * (4 / 5 : ℝ) ^ k := by
   induction k with
@@ -2766,7 +2722,6 @@ private lemma trip_linear_mul_half_pow_le (k : ℕ) :
       _ ≤ (4 / 5 : ℝ) * (2 * (4 / 5 : ℝ) ^ m) := mul_le_mul_of_nonneg_left ih (by norm_num)
       _ = 2 * (4 / 5 : ℝ) ^ (m + 1) := by rw [pow_succ]; ring
 
-@[category API, AMS 11]
 private lemma trip_seven_le_log_2000 : (7 : ℝ) ≤ Real.log (2000 : ℝ) := by
   have he1 : Real.exp 1 < 2.72 := by linarith [Real.exp_one_lt_d9]
   have he7 : Real.exp 7 ≤ 2000 := by
@@ -2779,7 +2734,6 @@ private lemma trip_seven_le_log_2000 : (7 : ℝ) ≤ Real.log (2000 : ℝ) := by
 
 /-- Hensel range sum bound on `(2000, ⌊T^(1/7)⌋₊]` (shells `k ≥ 6`): at most `(8 / 1000) * T`
 per factor `i : Fin 6` for `Real.log T ≥ 300000`. -/
-@[category API, AMS 11]
 private lemma trip_hensel_range_sum_le {Q₀ r₀ T : ℕ} (hr1 : 1 ≤ r₀) (hT : 2 ≤ T)
     (hlogT : (300000 : ℝ) ≤ Real.log (T : ℝ))
     (hQdvd : ∀ p : ℕ, p.Prime → p ∣ Q₀ → p ≤ 2000) (i : Fin 6) :
@@ -3071,7 +3025,6 @@ private lemma trip_hensel_range_sum_le {Q₀ r₀ T : ℕ} (hr1 : 1 ≤ r₀) (h
           linarith
         nlinarith
 
-@[category API, AMS 11]
 private lemma trip_eventually_log_pow_lt_rpow (k : ℕ) {ε : ℝ} (hε : 0 < ε) (C : ℝ) :
     ∀ᶠ T : ℕ in Filter.atTop, C * (Real.log (T : ℝ)) ^ k < (T : ℝ) ^ ε := by
   set δ : ℝ := ε / ((k + 1 : ℕ) : ℝ)
@@ -3113,7 +3066,6 @@ private lemma trip_eventually_log_pow_lt_rpow (k : ℕ) {ε : ℝ} (hε : 0 < ε
   have heq1 : |C| * ((T : ℝ) ^ ((k : ℝ) * δ) / δ ^ k) = (|C| / δ ^ k) * (T : ℝ) ^ ((k : ℝ) * δ) := by ring
   rw [hsplit]; linarith
 
-@[category API, AMS 11]
 private lemma trip_eventually_le_log (C : ℝ) :
     ∀ᶠ T : ℕ in Filter.atTop, C ≤ Real.log (T : ℝ) := by
   rw [Filter.eventually_atTop]
@@ -3128,7 +3080,6 @@ private lemma trip_eventually_le_log (C : ℝ) :
 /-- Weighted Fourier/Weyl range sum bound for a single factor `i : Fin 6` over primes
 `p ∈ (a, b]` satisfying a predicate `P_pred` whose reciprocal sum obeys a Mertens bound with
 weight `W` and error constant `C_m`. -/
-@[category API, AMS 11]
 private lemma trip_fourier_range_sum_le {M : ℕ}
     (hM_spec : ∀ {p : ℕ}, p.Prime → M < p →
       ∀ {D L : ℕ}, 2 ≤ D → 1 ≤ L →
@@ -3333,7 +3284,6 @@ private lemma trip_fourier_range_sum_le {M : ℕ}
           (mul_le_mul_of_nonneg_left hsum_err (by positivity))
     _ = _ := by dsimp only [R_const]; split_ifs <;> ring
 
-@[category API, AMS 11]
 private lemma trip_fourier_window_ht5 {a b T D : ℕ} {α β cW mS η : ℝ}
     (hcW_pos : 0 < cW) (hmS_nn : 0 ≤ mS) (hη_pos : 0 < η)
     (hT_pos : (0 : ℝ) < (T : ℝ)) (hlogT_100 : (100 : ℝ) ≤ Real.log (T : ℝ))
@@ -3419,7 +3369,6 @@ private lemma trip_fourier_window_ht5 {a b T D : ℕ} {α β cW mS η : ℝ}
     show mS * (2 * ((cW * η / (20 * (mS + 1))) * (T : ℝ))) =
       mS * (2 * (cW * η / (20 * (mS + 1)))) * (T : ℝ) by ring]
 
-@[category API, AMS 11]
 private lemma trip_fourier_window_ht6 {b T D : ℕ} {β cW mS η : ℝ}
     (hD : 2 ≤ D) (hD_exp : ((D + 1 : ℕ) : ℝ) * β ≤ 2)
     (hcW_pos : 0 < cW) (hmS_nn : 0 ≤ mS) (hη_pos : 0 < η)
@@ -3510,7 +3459,6 @@ private lemma trip_fourier_window_ht6 {b T D : ℕ} {β cW mS η : ℝ}
 
 /-- Weighted pure real-analytic algebra for a Fourier/Weyl window bound (handles both full-prime
 windows with `W = 1` and AP-restricted windows with `W = |R| / φ(q)`). -/
-@[category API, AMS 11]
 private lemma trip_fourier_window_algebra {a b T D : ℕ} {α β C_log cS mS W C_m : ℝ} {has1 : Bool}
     (hα : 0 < α) (hαβ : α < β) (hD : 2 ≤ D)
     (h1S : has1 = true → β ≤ 1 / 2)
@@ -3706,7 +3654,6 @@ private lemma trip_fourier_window_algebra {a b T D : ℕ} {α β C_log cS mS W C
   linarith
 
 /-- Weighted asymptotic Fourier/Weyl window bound (handles both full-prime and AP-restricted windows). -/
-@[category API, AMS 11]
 private lemma trip_eventually_fourier_window {M Q₀ r₀ : ℕ} (hr1 : 1 ≤ r₀)
     (hQdvd : ∀ p : ℕ, p.Prime → p ∣ Q₀ → p ≤ 2000)
     (hM_spec : ∀ {p : ℕ}, p.Prime → M < p →
@@ -3816,7 +3763,6 @@ private lemma trip_eventually_fourier_window {M Q₀ r₀ : ℕ} (hr1 : 1 ≤ r�
   exact hmain.trans halg
 
 /-- Asymptotic bound on the tiny strip `(P3 T, P3t T]` where `P3t T = ⌊√(40000 * Q₀ * T)⌋₊`. -/
-@[category API, AMS 11]
 private lemma trip_eventually_strip_window {Q₀ r₀ : ℕ} (hQ1 : 1 ≤ Q₀) (hr1 : 1 ≤ r₀)
     (hQdvd : ∀ p : ℕ, p.Prime → p ∣ Q₀ → p ≤ 2000)
     (hP3_lo_ev : ∀ᶠ T : ℕ in Filter.atTop,
@@ -3917,7 +3863,6 @@ private lemma trip_eventually_strip_window {Q₀ r₀ : ℕ} (hQ1 : 1 ≤ Q₀) 
 
 /-- Asymptotic bound on the large AP-restricted range `(P2 T, 421 * Q₀ * T]` for a factor `i` and
 reduced residue set `R` mod `q` of weight `W = |R| / φ(q)`: total `≤ W * (415 / 1000) * T`. -/
-@[category API, AMS 11]
 private lemma trip_eventually_large_ap_window {Q₀ r₀ q : ℕ} [NeZero q] (hQ1 : 1 ≤ Q₀) (hr1 : 1 ≤ r₀)
     (hQdvd : ∀ p : ℕ, p.Prime → p ∣ Q₀ → p ≤ 2000)
     (R : Finset ℕ) (hR : ∀ r ∈ R, r < q ∧ Nat.Coprime r q)
@@ -4057,7 +4002,6 @@ open scoped Classical in
 /-- Given concrete thresholds `P₀ ≤ Ph ≤ P7 ≤ P6 ≤ P5 ≤ P4 ≤ P3 ≤ P3t ≤ P2 ≤ Pmax` and range bounds
 whose total bad-element count is strictly less than `T`, produce a surviving `x ≥ X₀` with
 `x % 1800 = 898` and `tripN1 x, tripN2 x, tripN3 x ∈ CentralBinomDvdSet`. -/
-@[category API, AMS 11]
 private lemma exists_good_triple_of_bounds {P₀ Q₀ r₀ X₀ T Ph P7 P6 P5 P4 P3 P3t P2 Pmax : ℕ}
     (hP₀ : 2000 ≤ P₀) (h1800Q : 1800 ∣ Q₀) (hQ1 : 1 ≤ Q₀) (hrQ : r₀ < Q₀) (hr1 : 1 ≤ r₀)
     (hr1800 : r₀ % 1800 = 898)
@@ -4407,7 +4351,6 @@ open scoped Classical in
 /-- For every `X₀ : ℕ`, there exists `x ≥ X₀` with `x % 1800 = 898` such that all three consecutive
 integers `tripN1 x`, `tripN2 x = tripN1 x + 1`, and `tripN3 x = tripN1 x + 2` belong to
 `CentralBinomDvdSet`. -/
-@[category API, AMS 11]
 theorem exists_good_triple_ge (X₀ : ℕ) :
     ∃ x ≥ X₀, x % 1800 = 898 ∧
       tripN1 x ∈ CentralBinomDvdSet ∧ tripN2 x ∈ CentralBinomDvdSet ∧
@@ -4786,7 +4729,6 @@ theorem exists_good_triple_ge (X₀ : ℕ) :
 
 /-- Unconditional theorem: there exist infinitely many consecutive triples `(N, N + 1, N + 2)` all
 belonging to the Pomerance–Ford–Konyagin set $\mathcal{A} = \{N \ge 1 \mid N \mid \binom{2N}{N}\}$. -/
-@[category research solved, AMS 11]
 theorem infinitely_many_consecutive_triple_centralBinomDvd :
     ∀ N₀ : ℕ, ∃ N ≥ N₀,
       N ∈ CentralBinomDvdSet ∧ N + 1 ∈ CentralBinomDvdSet ∧ N + 2 ∈ CentralBinomDvdSet := by
@@ -4805,7 +4747,6 @@ theorem infinitely_many_consecutive_triple_centralBinomDvd :
     rwa [hadd2]
 
 /-- Unconditional theorem: Erdős Problem 389 has infinitely many solutions $k \ge 1$ for $n = 6$. -/
-@[category research solved, AMS 11]
 theorem erdos389_six_infinitely_many :
     ∀ k₀ : ℕ, ∃ k ≥ k₀, Erdos389Dvd 6 k := by
   intro k₀
@@ -4832,7 +4773,6 @@ theorem erdos389_six_infinitely_many :
     rw [heq]; exact centralBinomDvdSet_subset_above 5 h1
 
 /-- Unconditional theorem: Erdős Problem 389 has infinitely many solutions $k \ge 1$ for $n = 7$. -/
-@[category research solved, AMS 11]
 theorem erdos389_seven_infinitely_many :
     ∀ k₀ : ℕ, ∃ k ≥ k₀, Erdos389Dvd 7 k := by
   intro k₀
@@ -4861,7 +4801,6 @@ theorem erdos389_seven_infinitely_many :
 /-- Explicit `FormalConjectures/ErdosProblems/389.lean`-predicate corollary for $n = 6$:
 there are infinitely many $k$ satisfying
 $\prod_{i < k} (6 + i) \mid \prod_{i < k} (6 + k + i)$. -/
-@[category research solved, AMS 11]
 theorem erdos_389_six_infinitely_many_explicit :
     ∀ k₀ : ℕ, ∃ k ≥ k₀,
       ∏ i ∈ Finset.range k, (6 + i) ∣ ∏ i ∈ Finset.range k, (6 + k + i) :=
@@ -4870,7 +4809,6 @@ theorem erdos_389_six_infinitely_many_explicit :
 /-- Explicit `FormalConjectures/ErdosProblems/389.lean`-predicate corollary for $n = 7$:
 there are infinitely many $k$ satisfying
 $\prod_{i < k} (7 + i) \mid \prod_{i < k} (7 + k + i)$. -/
-@[category research solved, AMS 11]
 theorem erdos_389_seven_infinitely_many_explicit :
     ∀ k₀ : ℕ, ∃ k ≥ k₀,
       ∏ i ∈ Finset.range k, (7 + i) ∣ ∏ i ∈ Finset.range k, (7 + k + i) :=
@@ -4878,7 +4816,6 @@ theorem erdos_389_seven_infinitely_many_explicit :
 
 /-- Direct instantiation of the exact `FormalConjectures/ErdosProblems/389.lean` predicate for
 $n \in \{4, 5, 6, 7\}$, each with infinitely many solutions $k \ge 1$. -/
-@[category research solved, AMS 11]
 theorem erdos_389_four_through_seven :
     ∀ n : ℕ, 4 ≤ n → n ≤ 7 →
       ∀ k₀ : ℕ, ∃ k ≥ max k₀ 1,

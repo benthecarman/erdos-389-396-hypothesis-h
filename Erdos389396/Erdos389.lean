@@ -66,7 +66,6 @@ def Erdos389Dvd (n k : ℕ) : Prop :=
 /-! ### Section 1: Factorial and binomial equivalences -/
 
 /-- Product of `k` consecutive integers starting at `m + 1` times `m!` equals `(m + k)!`. -/
-@[category API, AMS 11]
 theorem prod_range_add_mul_factorial (m k : ℕ) :
     (∏ i ∈ Finset.range k, (m + 1 + i)) * m ! = (m + k)! := by
   induction k with
@@ -78,7 +77,6 @@ theorem prod_range_add_mul_factorial (m k : ℕ) :
 
 /-- Product of `k` consecutive integers starting at `m + 1 + k` times `(m + k)!` equals
 `(m + 2 * k)!`. -/
-@[category API, AMS 11]
 theorem prod_range_add_add_mul_factorial (m k : ℕ) :
     (∏ i ∈ Finset.range k, (m + 1 + k + i)) * (m + k)! = (m + 2 * k)! := by
   have h := prod_range_add_mul_factorial (m + k) k
@@ -92,7 +90,6 @@ theorem prod_range_add_add_mul_factorial (m k : ℕ) :
 
 /-- Factorial characterization of `Erdos389Dvd (m + 1) k`:
 $((m+k)!)^2 \mid (m + 2k)! \, m!$. -/
-@[category API, AMS 11]
 theorem erdos389Dvd_iff_factorial_dvd (m k : ℕ) :
     Erdos389Dvd (m + 1) k ↔ (m + k)! * (m + k)! ∣ (m + 2 * k)! * m ! := by
   unfold Erdos389Dvd
@@ -111,7 +108,6 @@ theorem erdos389Dvd_iff_factorial_dvd (m k : ℕ) :
 
 /-- Binomial characterization of `Erdos389Dvd (m + 1) k` with $M = m + k$:
 $\binom{2M}{m} \mid \binom{2M}{M}$. -/
-@[category API, AMS 11]
 theorem erdos389Dvd_iff_choose_dvd (m k : ℕ) :
     Erdos389Dvd (m + 1) k ↔ (2 * (m + k)).choose m ∣ (2 * (m + k)).choose (m + k) := by
   rw [erdos389Dvd_iff_factorial_dvd]
@@ -158,7 +154,6 @@ theorem erdos389Dvd_iff_choose_dvd (m k : ℕ) :
 
 /-- Alternative binomial characterization of `Erdos389Dvd (m + 1) k` with $M = m + k$:
 $\binom{M}{m} \mid \binom{2M - m}{M}$. -/
-@[category API, AMS 11]
 theorem erdos389Dvd_iff_choose_mid_dvd (m k : ℕ) :
     Erdos389Dvd (m + 1) k ↔ (m + k).choose m ∣ (m + 2 * k).choose (m + k) := by
   rw [erdos389Dvd_iff_factorial_dvd]
@@ -191,7 +186,6 @@ def Erdos389AtPrime (m k p : ℕ) : Prop :=
   2 * (m + k)!.factorization p ≤ (m + 2 * k)!.factorization p + (m !).factorization p
 
 /-- `Erdos389Dvd (m + 1) k` holds iff `Erdos389AtPrime m k p` holds for every prime `p`. -/
-@[category API, AMS 11]
 theorem erdos389Dvd_iff_forall_prime (m k : ℕ) :
     Erdos389Dvd (m + 1) k ↔ ∀ p : ℕ, p.Prime → Erdos389AtPrime m k p := by
   rw [erdos389Dvd_iff_factorial_dvd,
@@ -207,7 +201,6 @@ theorem erdos389Dvd_iff_forall_prime (m k : ℕ) :
     · simp [Nat.factorization_eq_zero_of_not_prime _ hp]
 
 /-- The sum of base-$p$ digits of $n$ is at most $n$ for $p \ge 2$. -/
-@[category API, AMS 11]
 theorem digits_sum_le_self {p : ℕ} (hp : 2 ≤ p) : ∀ n : ℕ, (p.digits n).sum ≤ n := by
   intro n
   induction n using Nat.strongRecOn with
@@ -223,7 +216,6 @@ theorem digits_sum_le_self {p : ℕ} (hp : 2 ≤ p) : ∀ n : ℕ, (p.digits n).
 
 /-- Ulas's base-$p$ digit-sum criterion at a single prime `p`:
 `Erdos389AtPrime m k p` holds iff $s_p(m + 2k) + s_p(m) \le 2 s_p(m + k)$. -/
-@[category API, AMS 11]
 theorem erdos389AtPrime_iff_digits_sum {m k p : ℕ} (hp : p.Prime) :
     Erdos389AtPrime m k p ↔
       (p.digits (m + 2 * k)).sum + (p.digits m).sum ≤ 2 * (p.digits (m + k)).sum := by
@@ -248,7 +240,6 @@ theorem erdos389AtPrime_iff_digits_sum {m k p : ℕ} (hp : p.Prime) :
   omega
 
 /-- Global Ulas base-$p$ digit-sum criterion for Erdős Problem 389. -/
-@[category API, AMS 11]
 theorem erdos389Dvd_iff_digits_sum (m k : ℕ) :
     Erdos389Dvd (m + 1) k ↔
       ∀ p : ℕ, p.Prime →
@@ -257,7 +248,6 @@ theorem erdos389Dvd_iff_digits_sum (m k : ℕ) :
   exact forall₂_congr fun p hp => erdos389AtPrime_iff_digits_sum hp
 
 /-- Legendre floor-sum characterization of `Erdos389AtPrime m k p`. -/
-@[category API, AMS 11]
 theorem erdos389AtPrime_iff_floor_sum {m k p b : ℕ} (hp : p.Prime)
     (hb : Nat.log p (m + 2 * k) < b) :
     Erdos389AtPrime m k p ↔
@@ -272,7 +262,6 @@ theorem erdos389AtPrime_iff_floor_sum {m k p b : ℕ} (hp : p.Prime)
 /-- Single prime-power identity: for any $q > 0$,
 $\lfloor (m + 2k)/q \rfloor + \lfloor m/q \rfloor - 2 \lfloor (m+k)/q \rfloor
 = \lfloor (2((m+k) \bmod q) - (m \bmod q)) / q \rfloor$ in $\mathbb{Z}$. -/
-@[category API, AMS 11]
 theorem residue_floor_term (m k q : ℕ) (hq : 0 < q) :
     (((m + 2 * k) / q : ℕ) : ℤ) + ((m / q : ℕ) : ℤ) - 2 * (((m + k) / q : ℕ) : ℤ) =
       (2 * (((m + k) % q : ℕ) : ℤ) - ((m % q : ℕ) : ℤ)) / (q : ℤ) := by
@@ -300,7 +289,6 @@ theorem residue_floor_term (m k q : ℕ) (hq : 0 < q) :
   ring
 
 /-- Residue-floor sum characterization of `Erdos389AtPrime m k p` in $\mathbb{Z}$. -/
-@[category API, AMS 11]
 theorem erdos389AtPrime_iff_residue_floor_sum {m k p b : ℕ} (hp : p.Prime)
     (hb : Nat.log p (m + 2 * k) < b) :
     Erdos389AtPrime m k p ↔
@@ -327,7 +315,6 @@ theorem erdos389AtPrime_iff_residue_floor_sum {m k p b : ℕ} (hp : p.Prime)
 
 /-- If `m ≤ 2 * ((m + k) % p)` at a prime `p > m`, then every residue-floor term is nonnegative,
 so `Erdos389AtPrime m k p` holds automatically. -/
-@[category API, AMS 11]
 theorem erdos389AtPrime_of_two_mul_mod_ge {m k p : ℕ} (hp : p.Prime)
     (hmp : m < p) (hmod : m ≤ 2 * ((m + k) % p)) :
     Erdos389AtPrime m k p := by
@@ -346,7 +333,6 @@ theorem erdos389AtPrime_of_two_mul_mod_ge {m k p : ℕ} (hp : p.Prime)
 /-- Smoothness obstruction: if `Erdos389Dvd (m + 1) k` holds, then NO prime `p` with
 `m < p` and `m + 2 * k < p ^ 2` can divide any of the $\lceil m/2 \rceil$ consecutive integers
 $(m + k) - d$ with $2d < m$. -/
-@[category API, AMS 11]
 theorem not_dvd_of_erdos389Dvd_of_sq_gt {m k p d : ℕ} (h : Erdos389Dvd (m + 1) k)
     (hp : p.Prime) (hmp : m < p) (hsq : m + 2 * k < p ^ 2) (hd : 2 * d < m) :
     ¬ (p ∣ (m + k) - d) := by
@@ -377,7 +363,6 @@ theorem not_dvd_of_erdos389Dvd_of_sq_gt {m k p d : ℕ} (h : Erdos389Dvd (m + 1)
 $\mathcal{A} = \{N : N \mid \binom{2N}{N}\}$) at every odd prime $p > m$:
 if $p \mid (m + k) - d$ with $2d < m$, then `Erdos389AtPrime m k p` holds if and only if
 $v_p((m+k) - d) \le v_p\bigl(\binom{2((m+k)-d)}{(m+k)-d}\bigr)$. -/
-@[category API, AMS 11]
 theorem erdos389AtPrime_iff_centralBinom_of_dvd {m k p d : ℕ}
     (hp : p.Prime) (hp2 : p ≠ 2) (hmp : m < p) (hd : 2 * d < m)
     (hdvd : p ∣ (m + k) - d) :
@@ -552,7 +537,6 @@ theorem erdos389AtPrime_iff_centralBinom_of_dvd {m k p d : ℕ}
 
 /-- For every $m$, there exists a modulus $D \ge 1$ such that every $M > m$ with $D \mid M + 1$
 satisfies `Erdos389AtPrime m (M - m) p` for all primes $p \le m$. -/
-@[category API, AMS 11]
 theorem exists_modulus_small_primes (m : ℕ) :
     ∃ D ≥ 1, ∀ M > m, D ∣ M + 1 → ∀ p, p.Prime → p ≤ m → Erdos389AtPrime m (M - m) p := by
   let S := (Finset.range (m + 1)).filter Nat.Prime
@@ -618,7 +602,6 @@ theorem exists_modulus_small_primes (m : ℕ) :
 /-! ### Section 5: Verified infinite families and kernel-checked witnesses -/
 
 /-- Erdős Problem 389 holds for $n = 1$ with every $k \ge 1$. -/
-@[category textbook, AMS 11]
 theorem erdos389_one (k : ℕ) : Erdos389Dvd 1 k := by
   have h := (erdos389Dvd_iff_choose_dvd 0 k).mpr (by simp)
   simpa using h
@@ -626,7 +609,6 @@ theorem erdos389_one (k : ℕ) : Erdos389Dvd 1 k := by
 /-- Exact infinite parameterized family for $n = 2$ and $n = 3$:
 for any primes $p, q$ with $3 \le p$, $3p < 2q$, and $q < 2p$,
 $M = pq$ yields valid witnesses $k = pq - 1$ for $n = 2$ and $k = pq - 2$ for $n = 3$. -/
-@[category textbook, AMS 11]
 theorem erdos389_two_three_of_primes {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
     (hp3 : 3 ≤ p) (h1 : 3 * p < 2 * q) (h2 : q < 2 * p) :
     Erdos389Dvd 2 (p * q - 1) ∧ Erdos389Dvd 3 (p * q - 2) := by
@@ -782,7 +764,6 @@ def legendreFuel (p n : ℕ) : ℕ → ℕ
     if Nat.beq q 0 then 0 else q + legendreFuel p q f
 
 /-- `legendreFuel p n f` equals $\sum_{j=1}^{f} \lfloor n / p^j \rfloor$. -/
-@[category API, AMS 11]
 theorem legendreFuel_eq_sum (p n f : ℕ) :
     legendreFuel p n f = ∑ j ∈ Finset.Ico 1 (f + 1), n / p ^ j := by
   induction f generalizing n with
@@ -827,7 +808,6 @@ def isCompositeUpTo (p : ℕ) : ℕ → Bool
     else isCompositeUpTo p d
 
 /-- A prime number is never flagged by `isCompositeUpTo`. -/
-@[category API, AMS 11]
 theorem isCompositeUpTo_eq_false_of_prime {p : ℕ} (hp : p.Prime) (k : ℕ) :
     isCompositeUpTo p k = false := by
   induction k with
@@ -855,7 +835,6 @@ def checkRangeFuel (m k f dMax : ℕ) : ℕ → Bool
       checkRangeFuel m k f dMax p
 
 /-- Soundness of `checkRangeFuel`. -/
-@[category API, AMS 11]
 theorem erdos389AtPrime_of_checkRangeFuel {m k f dMax B : ℕ}
     (hf : m + 2 * k < 2 ^ f)
     (hchk : checkRangeFuel m k f dMax B = true) :
@@ -887,7 +866,6 @@ theorem erdos389AtPrime_of_checkRangeFuel {m k f dMax B : ℕ}
       · exact ih hchk.2 p hp (by omega)
 
 /-- If a prime divides the product of a list of natural numbers, it divides some element. -/
-@[category API, AMS 11]
 theorem prime_dvd_list_prod {p : ℕ} (hp : p.Prime) :
     ∀ {l : List ℕ}, p ∣ l.prod → ∃ x ∈ l, p ∣ x
   | [], h => by
@@ -910,7 +888,6 @@ def checkSmoothCerts (m k B : ℕ) (certs : List (List ℕ)) : Bool :=
 
 /-- Fast kernel-checkable certificate theorem for `Erdos389Dvd (m + 1) k` (pure kernel `decide`,
 no `native_decide`). -/
-@[category API, AMS 11]
 theorem erdos389Dvd_of_certs {m k B f dMax : ℕ} {certs : List (List ℕ)}
     (hmB : m ≤ B)
     (hf : m + 2 * k < 2 ^ f)
@@ -951,7 +928,6 @@ theorem erdos389Dvd_of_certs {m k B f dMax : ℕ} {certs : List (List ℕ)}
     omega
 
 /-- Kernel-checked witnesses for Erdős Problem 389 for all $1 \le n \le 11$ (no `native_decide`). -/
-@[category textbook, AMS 11]
 theorem erdos389_up_to_11 :
     ∀ n, 1 ≤ n → n ≤ 11 → ∃ k ≥ 1, Erdos389Dvd n k := by
   intro n hn1 hn11
@@ -1009,22 +985,18 @@ $C(m) = m - \lfloor m/2 \rfloor - \lfloor m/3 \rfloor - \lfloor m/5 \rfloor + \l
 private def chebC (m : ℕ) : ℤ :=
   (m : ℤ) - (m / 2 : ℕ) - (m / 3 : ℕ) - (m / 5 : ℕ) + (m / 30 : ℕ)
 
-@[category API, AMS 11]
 private lemma chebC_bounds (m : ℕ) : 0 ≤ chebC m ∧ chebC m ≤ 1 := by
   unfold chebC
   omega
 
-@[category API, AMS 11]
 private lemma chebC_small (m : ℕ) (hm1 : 1 ≤ m) (hm5 : m ≤ 5) : chebC m = 1 := by
   unfold chebC
   omega
 
-@[category API, AMS 11]
 private lemma chebC_zero : chebC 0 = 0 := by
   unfold chebC
   omega
 
-@[category API, AMS 11]
 private lemma chebC_diff (k : ℕ) (hk : 1 ≤ k) :
     (chebC k - chebC (k - 1) : ℤ) =
       1 - (if 2 ∣ k then 1 else 0) - (if 3 ∣ k then 1 else 0) -
@@ -1066,7 +1038,6 @@ private lemma chebC_diff (k : ℕ) (hk : 1 ≤ k) :
   omega
 
 /-- $\log(N!) = \sum_{m=1}^{N} \log m$. -/
-@[category API, AMS 11]
 private lemma log_factorial_eq_sum_log (N : ℕ) :
     Real.log (N ! : ℝ) = ∑ m ∈ Finset.Icc 1 N, Real.log (m : ℝ) := by
   induction N with
@@ -1077,7 +1048,6 @@ private lemma log_factorial_eq_sum_log (N : ℕ) :
     ring
 
 /-- Chebyshev's fundamental identity: $\log(N!) = \sum_{k=1}^{N} \psi(N / k)$. -/
-@[category API, AMS 11]
 private lemma log_factorial_eq_sum_psi (N : ℕ) :
     Real.log (N ! : ℝ) = ∑ k ∈ Finset.Icc 1 N, ψ ((N : ℝ) / (k : ℝ)) := by
   rw [log_factorial_eq_sum_log]
@@ -1129,7 +1099,6 @@ private lemma log_factorial_eq_sum_psi (N : ℕ) :
   rw [Nat.floor_div_eq_div]
 
 /-- Floor of a real divided by a natural number: $\lfloor x / d \rfloor_+ = \lfloor x \rfloor_+ / d$. -/
-@[category API, AMS 11]
 theorem floor_div_nat {x : ℝ} (hx : 0 ≤ x) (d : ℕ) :
     ⌊x / (d : ℝ)⌋₊ = ⌊x⌋₊ / d := by
   by_cases hd : d = 0
@@ -1148,7 +1117,6 @@ theorem floor_div_nat {x : ℝ} (hx : 0 ≤ x) (d : ℕ) :
       exact h2.trans (Nat.floor_le hx)
 
 /-- For $x \ge 0$ and any $M \ge \lfloor x \rfloor_+$, $T(x) = \sum_{k=1}^{M} \psi(x / k)$. -/
-@[category API, AMS 11]
 private lemma chebT_eq_sum_psi {x : ℝ} (hx : 0 ≤ x) {M : ℕ} (hM : ⌊x⌋₊ ≤ M) :
     chebT x = ∑ k ∈ Finset.Icc 1 M, ψ (x / (k : ℝ)) := by
   unfold chebT
@@ -1170,7 +1138,6 @@ private lemma chebT_eq_sum_psi {x : ℝ} (hx : 0 ≤ x) {M : ℕ} (hM : ⌊x⌋�
 
 /-- For $x \ge 0$, $d \ge 1$, and $M \ge \lfloor x \rfloor_+$,
 $T(x / d) = \sum_{k=1}^{M} (\text{if } d \mid k \text{ then } 1 \text{ else } 0) \cdot \psi(x / k)$. -/
-@[category API, AMS 11]
 private lemma chebT_div_eq_sum_psi {x : ℝ} (hx : 0 ≤ x) {d M : ℕ} (hd : 1 ≤ d)
     (hM : ⌊x⌋₊ ≤ M) :
     chebT (x / (d : ℝ)) =
@@ -1206,7 +1173,6 @@ private lemma chebT_div_eq_sum_psi {x : ℝ} (hx : 0 ≤ x) {d M : ℕ} (hd : 1 
     rw [div_div, Nat.cast_mul]
 
 /-- Summation by parts on `Icc 1 M` when `f (M + 1) = 0` and `C 0 = 0`. -/
-@[category API, AMS 11]
 private lemma sum_by_parts (M : ℕ) (C : ℕ → ℝ) (f : ℕ → ℝ)
     (hC0 : C 0 = 0) (hfM : f (M + 1) = 0) :
     ∑ k ∈ Finset.Icc 1 M, (C k - C (k - 1)) * f k =
@@ -1252,7 +1218,6 @@ private lemma sum_by_parts (M : ℕ) (C : ℕ → ℝ) (f : ℕ → ℝ)
     linarith
 
 /-- Chebyshev's key sandwich: for every $x \ge 0$, $\psi(x) - \psi(x / 6) \le E(x) \le \psi(x)$. -/
-@[category API, AMS 11]
 private lemma psi_sub_le_chebE_le_psi {x : ℝ} (hx : 0 ≤ x) :
     ψ x - ψ (x / 6) ≤ chebE x ∧ chebE x ≤ ψ x := by
   set M := max ⌊x⌋₊ 6
@@ -1340,7 +1305,6 @@ private lemma psi_sub_le_chebE_le_psi {x : ℝ} (hx : 0 ≤ x) :
 
 /-- Stirling bounds for `chebT y = log (⌊y⌋₊!)` on `[1, ∞)`:
 $y \log y - y - \log y \le T(y) \le y \log y - y + \log y + 1$. -/
-@[category API, AMS 11]
 private lemma chebT_bounds {y : ℝ} (hy : 1 ≤ y) :
     y * Real.log y - y - Real.log y ≤ chebT y ∧
       chebT y ≤ y * Real.log y - y + Real.log y + 1 := by
@@ -1403,7 +1367,6 @@ private lemma chebT_bounds {y : ℝ} (hy : 1 ≤ y) :
 
 /-- Asymptotic estimate for Chebyshev's combination `chebE x` for $x \ge 30$:
 $|E(x) - A x| \le 5 \log x + 5$. -/
-@[category API, AMS 11]
 private lemma chebE_bounds {x : ℝ} (hx : 30 ≤ x) :
     chebA * x - (5 * Real.log x + 5) ≤ chebE x ∧
       chebE x ≤ chebA * x + (5 * Real.log x + 5) := by
@@ -1435,14 +1398,12 @@ private lemma chebE_bounds {x : ℝ} (hx : 30 ≤ x) :
   constructor <;> linarith
 
 /-- Elementary bound $\log x \le 2 \sqrt{x}$ for $x > 0$. -/
-@[category API, AMS 11]
 private lemma log_le_two_sqrt {x : ℝ} (hx : 0 < x) : Real.log x ≤ 2 * Real.sqrt x := by
   have h := Real.log_le_sub_one_of_pos (Real.sqrt_pos.mpr hx)
   rw [Real.log_sqrt hx.le] at h
   linarith
 
 /-- Chebyshev's sharp upper bound $\psi(x) \le \frac{6}{5} A x + C \sqrt{x}$ for all $x \ge 0$. -/
-@[category API, AMS 11]
 private lemma psi_le_six_fifths_chebA :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x : ℝ, 0 ≤ x → ψ x ≤ (6 / 5) * chebA * x + C * Real.sqrt x := by
   let C : ℝ := max 100 (ψ 30)
@@ -1493,7 +1454,6 @@ private lemma psi_le_six_fifths_chebA :
 
 /-- Chebyshev's $(x, \frac{4}{3} x]$ prime-gap theorem:
 for all sufficiently large $x$, there is a prime $q$ with $x < q \le \frac{4}{3} x$. -/
-@[category textbook, AMS 11]
 theorem exists_prime_in_four_thirds_eventually :
     ∃ X₀ : ℝ, ∀ x : ℝ, X₀ ≤ x → ∃ q : ℕ, q.Prime ∧ x < (q : ℝ) ∧ (q : ℝ) ≤ (4 / 3) * x := by
   obtain ⟨C, hC0, hpsi_hi⟩ := psi_le_six_fifths_chebA
@@ -1612,7 +1572,6 @@ theorem exists_prime_in_four_thirds_eventually :
 
 /-- Unconditional theorem (Ulas–Schinzel 2013): there exist infinitely many valid $k$ for
 Erdős Problem 389 at $n = 2$ (and simultaneously $k - 1$ for $n = 3$). -/
-@[category textbook, AMS 11]
 theorem erdos389_two_three_infinitely_many :
     ∀ N : ℕ, ∃ M ≥ N + 2, Erdos389Dvd 2 (M - 1) ∧ Erdos389Dvd 3 (M - 2) := by
   obtain ⟨X₀, hX₀⟩ := exists_prime_in_four_thirds_eventually
@@ -1644,7 +1603,6 @@ theorem erdos389_two_three_infinitely_many :
   exact ⟨p * q, hM_ge, erdos389_two_three_of_primes hp hq hp3 h1 h2⟩
 
 /-- Corollary: Erdős Problem 389 has infinitely many solutions $k$ for $n = 2$. -/
-@[category textbook, AMS 11]
 theorem erdos389_two_infinitely_many :
     ∀ N : ℕ, ∃ k ≥ N, Erdos389Dvd 2 k := by
   intro N
@@ -1652,7 +1610,6 @@ theorem erdos389_two_infinitely_many :
   exact ⟨M - 1, by omega, h2⟩
 
 /-- Corollary: Erdős Problem 389 has infinitely many solutions $k$ for $n = 3$. -/
-@[category textbook, AMS 11]
 theorem erdos389_three_infinitely_many :
     ∀ N : ℕ, ∃ k ≥ N, Erdos389Dvd 3 k := by
   intro N
@@ -1675,7 +1632,6 @@ def CentralBinomDvdAbove (m : ℕ) : Set ℕ :=
       N.factorization p ≤ (Nat.centralBinom N).factorization p }
 
 /-- $\mathcal{A} \subseteq \mathcal{A}_m$ for every $m$. -/
-@[category API, AMS 11]
 theorem centralBinomDvdSet_subset_above (m : ℕ) :
     CentralBinomDvdSet ⊆ CentralBinomDvdAbove m := by
   intro N ⟨hN1, hdvd⟩
@@ -1687,7 +1643,6 @@ theorem centralBinomDvdSet_subset_above (m : ℕ) :
 and $k \ge 1$: the divisibility holds if and only if all primes $p \le m$ satisfy
 `Erdos389AtPrime m k p` AND all $\lceil m/2 \rceil$ consecutive integers
 $(m + k) - d$ ($0 \le d < \lceil m/2 \rceil$) belong to $\mathcal{A}_m$. -/
-@[category API, AMS 11]
 theorem erdos389Dvd_iff_small_primes_and_consecutive_A {m k : ℕ} (hm : 2 ≤ m) (hk : 1 ≤ k) :
     Erdos389Dvd (m + 1) k ↔
       (∀ p : ℕ, p.Prime → p ≤ m → Erdos389AtPrime m k p) ∧
@@ -1721,7 +1676,6 @@ theorem erdos389Dvd_iff_small_primes_and_consecutive_A {m k : ℕ} (hm : 2 ≤ m
 such that any $M > m$ with $D \mid M + 1$ whose $\lceil m/2 \rceil$ consecutive predecessors
 $M, M - 1, \dots, M - \lceil m/2 \rceil + 1$ all lie in $\mathcal{A}$ solves Erdős Problem 389
 for $n = m + 1$. -/
-@[category API, AMS 11]
 theorem erdos389_of_consecutive_A_mod (m : ℕ) (hm : 2 ≤ m) :
     ∃ D ≥ 1, ∀ M > m, D ∣ M + 1 →
       (∀ d < (m + 1) / 2, M - d ∈ CentralBinomDvdSet) →
@@ -1737,7 +1691,6 @@ theorem erdos389_of_consecutive_A_mod (m : ℕ) (hm : 2 ≤ m) :
 /-- Pairing theorem for $n = 2L$ and $n = 2L + 1$: because $m = 2L - 1$ and $m' = 2L$ have the
 same run length $L = \lceil m/2 \rceil = \lceil m'/2 \rceil$, any witness $M > 2L$ for $n = 2L$
 automatically passes all primes $p > 2L$ for $n = 2L + 1$ as well. -/
-@[category API, AMS 11]
 theorem erdos389_odd_of_even_and_small_primes {L M : ℕ} (hL : 1 ≤ L) (hM : 2 * L < M)
     (heven : Erdos389Dvd (2 * L) (M - (2 * L - 1)))
     (hsmall : ∀ p : ℕ, p.Prime → p ≤ 2 * L → Erdos389AtPrime (2 * L) (M - 2 * L) p) :
@@ -1764,7 +1717,6 @@ theorem erdos389_odd_of_even_and_small_primes {L M : ℕ} (hL : 1 ≤ L) (hM : 2
 
 /-- No odd prime power $p^e$ ($p \ge 3$, $e \ge 1$) belongs to
 $\mathcal{A} = \{N : N \mid \binom{2N}{N}\}$. -/
-@[category textbook, AMS 11]
 theorem not_odd_prime_pow_mem_centralBinomDvdSet {p e : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     (he : 1 ≤ e) : p ^ e ∉ CentralBinomDvdSet := by
   rintro ⟨_, hdvd⟩
@@ -1791,7 +1743,6 @@ theorem not_odd_prime_pow_mem_centralBinomDvdSet {p e : ℕ} (hp : p.Prime) (hp2
 
 /-- No power of two $2^e$ with $e \ge 2$ belongs to
 $\mathcal{A} = \{N : N \mid \binom{2N}{N}\}$ (since $v_2(\binom{2^{e+1}}{2^e}) = 1 < e$). -/
-@[category textbook, AMS 11]
 theorem not_two_pow_mem_centralBinomDvdSet {e : ℕ} (he : 2 ≤ e) :
     2 ^ e ∉ CentralBinomDvdSet := by
   rintro ⟨_, hdvd⟩
@@ -1823,7 +1774,6 @@ theorem not_two_pow_mem_centralBinomDvdSet {e : ℕ} (he : 2 ≤ e) :
 /-- General safe-band criterion for $\mathcal{A}$: if $N \ge 1$ is squarefree and every prime
 factor $p \mid N$ lies in a safe band $(2a + 1) p^j \le 2 N < 2(a + 1) p^j$ for some
 $j \ge 1, a \ge 0$, then $N \in \mathcal{A}$ (i.e. $N \mid \binom{2N}{N}$). -/
-@[category API, AMS 11]
 theorem mem_centralBinomDvdSet_of_safe_bands {N : ℕ} (hN : 1 ≤ N)
     (hsqf : ∀ p : ℕ, p.Prime → N.factorization p ≤ 1)
     (hband : ∀ p : ℕ, p.Prime → p ∣ N →
@@ -1864,7 +1814,6 @@ theorem mem_centralBinomDvdSet_of_safe_bands {N : ℕ} (hN : 1 ≤ N)
 
 /-- Structural lemma: if `isCompositeUpTo q dMax = false`, then `q` has no divisor `d`
 with `2 ≤ d ≤ dMax` and `d < q`. -/
-@[category API, AMS 11]
 theorem not_dvd_of_isCompositeUpTo_false {q dMax : ℕ}
     (h : isCompositeUpTo q dMax = false) :
     ∀ d, 2 ≤ d → d ≤ dMax → d < q → ¬ d ∣ q := by
@@ -1888,7 +1837,6 @@ def isPrimeTrial (q dMax : ℕ) : Bool :=
   Nat.ble 2 q && Nat.blt q ((dMax + 1) * (dMax + 1)) && !isCompositeUpTo q dMax
 
 /-- Soundness of `isPrimeTrial`: `isPrimeTrial q dMax = true → q.Prime`. -/
-@[category API, AMS 11]
 theorem prime_of_isPrimeTrial {q dMax : ℕ} (h : isPrimeTrial q dMax = true) :
     q.Prime := by
   unfold isPrimeTrial at h
@@ -1929,7 +1877,6 @@ def checkPrimeCerts (m k f dMax : ℕ) (certs : List (List ℕ)) : Bool :=
 /-- Ultra-fast kernel-checkable certificate theorem for `Erdos389Dvd (m + 1) k`:
 checks only primes $p \le m$ plus the exact prime factors of $M, M-1, \dots, M - \lceil m/2 \rceil + 1$
 (pure kernel `decide +kernel`, zero `native_decide`). -/
-@[category API, AMS 11]
 theorem erdos389Dvd_of_prime_certs {m k f dMax : ℕ} {certs : List (List ℕ)}
     (hf : m + 2 * k < 2 ^ f)
     (hsmall : checkRangeFuel m k f m m = true)
@@ -1974,7 +1921,6 @@ theorem erdos389Dvd_of_prime_certs {m k f dMax : ℕ} {certs : List (List ℕ)}
 $k = 1{,}019{,}547{,}825$, verified entirely in the Lean kernel without `native_decide`).
 Even cases $n = 2L$ use `erdos389Dvd_of_prime_certs`; odd cases $n = 2L + 1$ reuse the even
 witness via the pairing theorem `erdos389_odd_of_even_and_small_primes`. -/
-@[category textbook, AMS 11]
 theorem erdos389_up_to_21 :
     ∀ n, 1 ≤ n → n ≤ 21 → ∃ k ≥ 1, Erdos389Dvd n k := by
   have h12 : Erdos389Dvd 12 3648830 :=

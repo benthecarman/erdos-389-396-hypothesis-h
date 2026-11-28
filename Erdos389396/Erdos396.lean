@@ -65,7 +65,6 @@ open scoped BigOperators
 /-! ### Section 1: Shift monotonicity & small-prime congruence clearing -/
 
 /-- Helper: Kummer carry count formula for `padicValNat p (Nat.centralBinom N)`. -/
-@[category API, AMS 11]
 private lemma padicValNat_centralBinom_eq_count_396 {p N K : ℕ} (hp : p.Prime)
     (hN : 0 < N) (hK : 2 * N < p ^ K) :
     padicValNat p (Nat.centralBinom N) =
@@ -84,7 +83,6 @@ private lemma padicValNat_centralBinom_eq_count_396 {p N K : ℕ} (hp : p.Prime)
 If $p$ is prime, $M \ge 1$ satisfies $p \mid M$, and $0 \le i < p$, then every base-$p$ carry in
 $M + M$ survives in $(M + i) + (M + i)$, so
 $$v_p\binom{2M}{M} \le v_p\binom{2(M + i)}{M + i}.$$ -/
-@[category API, AMS 11]
 theorem padicValNat_centralBinom_le_of_dvd_shift {p M i : ℕ}
     (hp : p.Prime) (hM : 1 ≤ M) (hpM : p ∣ M) (hip : i < p) :
     padicValNat p (Nat.centralBinom M) ≤ padicValNat p (Nat.centralBinom (M + i)) := by
@@ -131,7 +129,6 @@ theorem padicValNat_centralBinom_le_of_dvd_shift {p M i : ℕ}
   omega
 
 /-- Helper: `padicValNat` of a finite product of nonzero naturals equals the sum of `padicValNat`. -/
-@[category API, AMS 11]
 private lemma padicValNat_finset_prod {ι : Type*} {s : Finset ι} {f : ι → ℕ} {p : ℕ}
     (hp : p.Prime) (hf : ∀ i ∈ s, f i ≠ 0) :
     padicValNat p (∏ i ∈ s, f i) = ∑ i ∈ s, padicValNat p (f i) := by
@@ -140,7 +137,6 @@ private lemma padicValNat_finset_prod {ι : Type*} {s : Finset ι} {f : ι → �
 
 /-- Helper: if $p^E \mid n + 1$ with $k + 1 < p^E$ and $k + 1 \le n$, then
 $v_p(\operatorname{descFactorial} n (k + 1)) = v_p((k + 1)!)$ and $v_p\binom{2n}{n} \ge E$. -/
-@[category API, AMS 11]
 private lemma small_prime_val_descFactorial_and_centralBinom {p k n E : ℕ}
     (hp : p.Prime) (hn : k + 1 ≤ n) (hE_dvd : p ^ E ∣ n + 1) (hE_gt : k + 1 < p ^ E) :
     padicValNat p (Nat.descFactorial n (k + 1)) = padicValNat p (k + 1).factorial ∧
@@ -225,7 +221,6 @@ If $n \ge k + 1$, every small prime $p \le k$ has an exponent $E$ with $p^E \mid
 $k + 1 < p^E$, and $v_p((k + 1)!) \le E$, and every $n - i$ ($0 \le i \le k$) belongs to
 $\mathcal{A} = \{M \ge 1 \mid M \mid \binom{2M}{M}\}$, then
 $$\prod_{0 \le i \le k} (n - i) \;\Big|\; \binom{2n}{n}.$$ -/
-@[category API, AMS 11]
 theorem descFactorial_dvd_centralBinom_of_run_and_small_primes
     {k n : ℕ} (hn : k + 1 ≤ n)
     (hsmall : ∀ p : ℕ, p.Prime → p ≤ k →
@@ -287,7 +282,6 @@ theorem descFactorial_dvd_centralBinom_of_run_and_small_primes
 
 /-- Pigeonhole congruence lemma: among any `D ≥ 1` consecutive integers starting at `a`,
 there is an element `a + r` (`r < D`) satisfying `D ∣ (a + r) + 1`. -/
-@[category API, AMS 11]
 private lemma exists_dvd_succ_in_block_396 {D : ℕ} (hD : 1 ≤ D) (a : ℕ) :
     ∃ r < D, D ∣ (a + r) + 1 := by
   set rem := (a + 1) % D
@@ -303,7 +297,6 @@ private lemma exists_dvd_succ_in_block_396 {D : ℕ} (hD : 1 ≤ D) (a : ℕ) :
 
 /-- Small-prime modulus for Erdős Problem #396 at parameter `k`:
 $D(k) = \prod_{p \le k \text{ prime}} p^{v_p((k+1)!) + k + 2} \ge 1$. -/
-@[category API, AMS 11]
 private lemma exists_small_prime_modulus_396 (k : ℕ) :
     ∃ D : ℕ, 1 ≤ D ∧ ∀ p : ℕ, p.Prime → p ≤ k →
       ∃ E : ℕ, p ^ E ∣ D ∧ k + 1 < p ^ E ∧ padicValNat p (k + 1).factorial ≤ E := by
@@ -324,7 +317,6 @@ private lemma exists_small_prime_modulus_396 (k : ℕ) :
 /-- **Congruence-free infinitude reduction for Erdős Problem #396:**
 If `CentralBinomDvdSet` contains infinitely many consecutive $L$-runs for every $L$, then Erdős
 Problem #396 has infinitely many solutions $n$ for every $k \in \mathbb{N}$. -/
-@[category research solved, AMS 11]
 theorem erdos_396_infinitely_many_of_infinitely_many_runs_in_A
     (h : ∀ L N₀ : ℕ, ∃ N ≥ N₀, ∀ j < L, N + j ∈ CentralBinomDvdSet) :
     ∀ k N₀ : ℕ, ∃ n ≥ max N₀ (k + 1),
@@ -347,7 +339,6 @@ theorem erdos_396_infinitely_many_of_infinitely_many_runs_in_A
 /-- **Congruence-free general reduction for Erdős Problem #396:**
 If `CentralBinomDvdSet` contains a run of $L$ consecutive integers for every $L$ (with **no**
 congruence hypothesis), then the official `Erdos396.erdos_396` holds for every $k \in \mathbb{N}$. -/
-@[category research solved, AMS 11]
 theorem erdos_396_of_arbitrarily_long_runs_in_A
     (h : ∀ L : ℕ, ∃ N ≥ 1, ∀ j < L, N + j ∈ CentralBinomDvdSet) :
     ∀ k : ℕ, ∃ n : ℕ, Nat.descFactorial n (k + 1) ∣ Nat.centralBinom n := by
@@ -370,7 +361,6 @@ theorem erdos_396_of_arbitrarily_long_runs_in_A
 Chaining our unconditional $L = 3$ base case (`infinitely_many_consecutive_triple_centralBinomDvd`)
 with the single inductive step `∀ L ≥ 3, (infinitely many L-runs in A) → (infinitely many (L+1)-runs in A)`
 yields infinitely many solutions to Erdős Problem #396 for every $k \in \mathbb{N}$. -/
-@[category research solved, AMS 11]
 theorem erdos_396_of_inductive_run_step
     (hstep : ∀ L ≥ 3,
       (∀ N₀ : ℕ, ∃ N ≥ N₀, ∀ j < L, N + j ∈ CentralBinomDvdSet) →
@@ -405,7 +395,6 @@ there exist infinitely many $n \ge k + 1$ such that
 $$\prod_{0 \le i \le k} (n - i) \;\Big|\; \binom{2n}{n}.$$
 Wired directly through `Erdos396.Transfer` (`Erdos396Transfer.lean`) so that only a single
 Aurifeuillian run of length $k + 1$ (instead of $k + 1 + D(k)$) is needed. -/
-@[category research solved, AMS 11 12]
 theorem erdos_396_of_schinzel_H (hH : SchinzelHypothesisH) :
     ∀ k N₀ : ℕ, ∃ n ≥ max N₀ (k + 1),
       Nat.descFactorial n (k + 1) ∣ Nat.centralBinom n := by
@@ -443,7 +432,6 @@ theorem erdos_396_of_schinzel_H (hH : SchinzelHypothesisH) :
 /-- **Verbatim corollary matching `Erdos396.erdos_396`:**
 Assuming ONLY `SchinzelHypothesisH`, for every $k \in \mathbb{N}$ there exists $n \in \mathbb{N}$
 such that `Nat.descFactorial n (k + 1) ∣ Nat.centralBinom n`. -/
-@[category research solved, AMS 11 12]
 theorem erdos_396_of_schinzel_H_statement (hH : SchinzelHypothesisH) :
     ∀ k : ℕ, ∃ n : ℕ, Nat.descFactorial n (k + 1) ∣ Nat.centralBinom n := by
   intro k
@@ -454,7 +442,6 @@ theorem erdos_396_of_schinzel_H_statement (hH : SchinzelHypothesisH) :
 
 /-- Unconditional theorem: Erdős Problem #396 has infinitely many solutions $n$ for $k = 0$
 (i.e., $n \mid \binom{2n}{n}$). -/
-@[category research solved, AMS 11]
 theorem erdos_396_zero_infinitely_many :
     ∀ N₀ : ℕ, ∃ n ≥ max N₀ 1, Nat.descFactorial n 1 ∣ Nat.centralBinom n := by
   intro N₀
@@ -465,7 +452,6 @@ theorem erdos_396_zero_infinitely_many :
 /-- Unconditional theorem: Erdős Problem #396 has infinitely many solutions $n$ for $k = 1$
 (i.e., $n(n - 1) \mid \binom{2n}{n}$), directly from `infinitely_many_consecutive_centralBinomDvd`
 and shift monotonicity. -/
-@[category research solved, AMS 11]
 theorem erdos_396_one_infinitely_many :
     ∀ N₀ : ℕ, ∃ n ≥ max N₀ 2, Nat.descFactorial n 2 ∣ Nat.centralBinom n := by
   intro N₀
@@ -481,7 +467,6 @@ theorem erdos_396_one_infinitely_many :
 /-- Unconditional theorem: Erdős Problem #396 has infinitely many solutions $n$ for $k = 2$
 (i.e., $n(n - 1)(n - 2) \mid \binom{2n}{n}$), directly from our quadratic triple family
 (`exists_good_triple_ge` in `Erdos389Triples.lean`), where $1800 \mid N_3 + 1$ provides $4 \mid N_3 + 1$. -/
-@[category research solved, AMS 11]
 theorem erdos_396_two_infinitely_many :
     ∀ N₀ : ℕ, ∃ n ≥ max N₀ 3, Nat.descFactorial n 3 ∣ Nat.centralBinom n := by
   intro N₀
@@ -543,7 +528,6 @@ theorem erdos_396_two_infinitely_many :
     · rwa [h1_eq]
 
 /-- Unified unconditional infinitude for Erdős Problem #396 for all $k \in \{0, 1, 2\}$. -/
-@[category research solved, AMS 11]
 theorem erdos_396_zero_through_two :
     ∀ k ≤ 2, ∀ N₀ : ℕ, ∃ n ≥ max N₀ (k + 1),
       Nat.descFactorial n (k + 1) ∣ Nat.centralBinom n := by
@@ -557,7 +541,6 @@ theorem erdos_396_zero_through_two :
 For any solution $(k, n)$ of $\prod_{0 \le i \le k} (n - i) \mid \binom{2n}{n}$, we necessarily have
 $k + 1 \le n$, and every prime $p > 2k$ dividing any $n - i$ ($0 \le i \le k$) must satisfy
 $p^2 \le 2n$. -/
-@[category research solved, AMS 11]
 theorem erdos_396_large_prime_barrier {k n : ℕ}
     (hdvd : Nat.descFactorial n (k + 1) ∣ Nat.centralBinom n) :
     k + 1 ≤ n ∧ ∀ i ≤ k, ∀ p : ℕ, p.Prime → 2 * k < p → p ∣ n - i → p ^ 2 ≤ 2 * n := by

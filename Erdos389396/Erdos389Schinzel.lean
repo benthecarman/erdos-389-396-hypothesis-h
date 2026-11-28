@@ -75,7 +75,6 @@ open Finset
 /- ### Section 1: Universal carry obstructions for polynomial families under Hypothesis H -/
 
 /-- Helper: $N \mid \binom{2N}{N}$ iff $v_p(N) \le v_p(\binom{2N}{N})$ for every prime $p$. -/
-@[category API, AMS 11]
 private lemma centralBinomDvd_iff_padicVal_le {N : ℕ} (hN : 0 < N) :
     N ∣ Nat.centralBinom N ↔ ∀ p : ℕ, p.Prime → padicValNat p N ≤ padicValNat p (Nat.centralBinom N) := by
   rw [← Nat.factorization_le_iff_dvd hN.ne' (Nat.centralBinom_pos N).ne', Finsupp.le_def]
@@ -90,7 +89,6 @@ private lemma centralBinomDvd_iff_padicVal_le {N : ℕ} (hN : 0 < N) :
     · rw [Nat.factorization_eq_zero_of_not_prime _ hp]; exact Nat.zero_le _
 
 /-- Helper: Kummer carry count formula for `padicValNat p (Nat.centralBinom N)`. -/
-@[category API, AMS 11]
 private lemma padicValNat_centralBinom_eq_count {p N K : ℕ} (hp : p.Prime)
     (hN : 0 < N) (hK : 2 * N < p ^ K) :
     padicValNat p (Nat.centralBinom N) =
@@ -106,7 +104,6 @@ private lemma padicValNat_centralBinom_eq_count {p N K : ℕ} (hp : p.Prime)
   constructor <;> rintro ⟨hj, h2⟩ <;> exact ⟨hj, by omega⟩
 
 /-- Helper: a single safe band $(2a+1) p^j \le 2 N < 2(a+1) p^j$ gives $1 \le v_p\binom{2N}{N}$. -/
-@[category API, AMS 11]
 private lemma one_le_padicValNat_centralBinom_of_safe_band {p N j a : ℕ}
     (hp : p.Prime) (hN : 0 < N) (hj : 1 ≤ j)
     (hlo : (2 * a + 1) * p ^ j ≤ 2 * N) (hhi : 2 * N < 2 * (a + 1) * p ^ j) :
@@ -132,7 +129,6 @@ private lemma one_le_padicValNat_centralBinom_of_safe_band {p N j a : ℕ}
 
 /-- Helper: if $p$ is prime, $p \mid N$, $N > 0$, and $2 (N \bmod p^j) < p^j$ for every $j \ge 1$,
 then $N \notin \mathcal{A}$. -/
-@[category API, AMS 11]
 private lemma not_mem_centralBinomDvdSet_of_no_carries {p N : ℕ} (hp : p.Prime)
     (hN : 0 < N) (hdvd : p ∣ N) (hno : ∀ j ≥ 1, 2 * (N % p ^ j) < p ^ j) :
     N ∉ CentralBinomDvdSet := by
@@ -161,7 +157,6 @@ private lemma not_mem_centralBinomDvdSet_of_no_carries {p N : ℕ} (hp : p.Prime
 number $z^g - 1$ has zero carries when doubled in base $z - 1$, hence $z^g - 1 \notin \mathcal{A}$.
 In particular, $z^g - 1$ cyclotomic shapes are unconditionally obstructed even under
 Schinzel's Hypothesis H. -/
-@[category research solved, AMS 11]
 theorem poly_Xpow_sub_one_no_carry_at_X_sub_one {g z : ℕ}
     (hg : 2 ≤ g) (hp : (z - 1).Prime) (hz : 2 * 2 ^ g < z - 1) :
     z ^ g - 1 ∉ CentralBinomDvdSet := by
@@ -237,7 +232,6 @@ theorem poly_Xpow_sub_one_no_carry_at_X_sub_one {g z : ℕ}
 
 /-- Helper: a polynomial with positive leading coefficient eventually evaluates to a positive
 integer. -/
-@[category API, AMS 11]
 private lemma eval_int_pos_eventually' (f : Polynomial ℤ) (hpos : 0 < f.leadingCoeff) :
     ∃ Z₀ : ℕ, ∀ z ≥ Z₀, 0 < f.eval (z : ℤ) := by
   let B : ℕ := (Finset.range f.natDegree).sum (fun i => (f.coeff i).natAbs)
@@ -288,7 +282,6 @@ private lemma eval_int_pos_eventually' (f : Polynomial ℤ) (hpos : 0 < f.leadin
 if $P, D \in \mathbb{Z}[X]$ have $\mathrm{lc}(P) > 0$, $\mathrm{lc}(D) > 0$, and $\deg D < \deg P$,
 then for all sufficiently large $z$ with $P(z)$ prime, $P(z)(P(z) + D(z))$ has zero carries in
 base $P(z)$ and hence never lies in $\mathcal{A}$. -/
-@[category research solved, AMS 11]
 theorem symmetric_factor_pair_no_carry (P D : Polynomial ℤ)
     (hP : 0 < P.leadingCoeff) (hD : 0 < D.leadingCoeff)
     (hdeg : D.natDegree < P.natDegree) :
@@ -354,7 +347,6 @@ theorem symmetric_factor_pair_no_carry (P D : Polynomial ℤ)
 /- ### Section 2: Universal positive carry theorem for cyclotomic factors of $X^g + 1$ -/
 
 /-- Helper: for any odd $e \ge 1$, $\prod_{d \mid e} \Phi_{2d}(X) = X^e + 1$ in $\mathbb{Z}[X]$. -/
-@[category API, AMS 11]
 private lemma prod_cyclotomic_two_mul_eq_X_pow_add_one {e : ℕ} (he : Odd e) :
     ∏ d ∈ Nat.divisors e, Polynomial.cyclotomic (2 * d) ℤ = Polynomial.X ^ e + 1 := by
   have he_pos : 0 < e := by obtain ⟨k, rfl⟩ := he; omega
@@ -400,7 +392,6 @@ private lemma prod_cyclotomic_two_mul_eq_X_pow_add_one {e : ℕ} (he : Odd e) :
 divisor $e \mid g$ ($e < g$) with $2 e < 3 \varphi(e)$ (equivalently $\varphi(e)/e > 2/3$), the
 cyclotomic polynomial $\Phi_{2e}(X)$ satisfies the negative-LC remainder carry criterion in
 $X^g + 1$ at $j = 3$ with remainder leading coefficient $-\binom{g/e}{2} < 0$. -/
-@[category research solved, AMS 11]
 theorem cyclotomic_carry_of_two_mul_lt_three_totient {g e : ℕ}
     (hg : Odd g) (he : e ∣ g) (hlt : e < g) (hphi : 2 * e < 3 * Nat.totient e) :
     ∃ A R : Polynomial ℤ, 0 < A.leadingCoeff ∧ R.leadingCoeff < 0 ∧
@@ -538,7 +529,6 @@ theorem cyclotomic_carry_of_two_mul_lt_three_totient {g e : ℕ}
 
 /-- Prime-degree odd Capelli lemma: over any field $F$ of characteristic $0$, if $p$ is an odd
 prime and $a \in F$ is not a $p$-th power in $F$, then $X^p - a$ is irreducible in $F[X]$. -/
-@[category API, AMS 11 12]
 private lemma irreducible_X_pow_prime_sub_C {F : Type*} [Field F] [CharZero F]
     {p : ℕ} (hp : p.Prime) (_hp_odd : Odd p) {a : F} (ha : ∀ b : F, b ^ p ≠ a) :
     Irreducible (Polynomial.X ^ p - Polynomial.C a) := by
@@ -668,7 +658,6 @@ private lemma irreducible_X_pow_prime_sub_C {F : Type*} [Field F] [CharZero F]
 /-- Degree-transfer lemma: if $f(Y) \in F[Y]$ is monic irreducible and $g(X) = X^k - \alpha$
 is monic irreducible over $K = F[Y]/(f)$ where $\alpha = \text{root}(f) / c$ ($c \in F^\times$),
 then $f(c X^k)$ is irreducible in $F[X]$. -/
-@[category API, AMS 11 12]
 private lemma irreducible_comp_C_mul_X_pow_of_adjoinRoot {F : Type*} [Field F]
     {f : Polynomial F} (hf_monic : f.Monic) [hf_irr : Fact (Irreducible f)]
     {c : F} (hc : c ≠ 0) {k : ℕ} (hk : 1 ≤ k)
@@ -764,7 +753,6 @@ private lemma irreducible_comp_C_mul_X_pow_of_adjoinRoot {F : Type*} [Field F]
 /-- **Self-contained odd Capelli theorem:** over any field $F$ of characteristic $0$, for any odd
 $k \ge 1$ and $a \in F$, if $a \notin F^p$ for every prime $p \mid k$, then $X^k - a$ is
 irreducible in $F[X]$. -/
-@[category research solved, AMS 11 12]
 theorem irreducible_X_pow_sub_C_of_odd :
     ∀ k : ℕ, 1 ≤ k → Odd k → ∀ {F : Type*} [Field F] [CharZero F],
       ∀ a : F, (∀ p : ℕ, p.Prime → p ∣ k → ∀ b : F, b ^ p ≠ a) →
@@ -798,7 +786,7 @@ theorem irreducible_X_pow_sub_C_of_odd :
           Polynomial.natDegree_X_pow_sub_C] at h1
         have hc0 : (Polynomial.X ^ p - Polynomial.C a).coeff 0 = -a := by
           rw [Polynomial.coeff_sub, Polynomial.coeff_X_pow, Polynomial.coeff_C,
-            if_neg hp.ne_zero.symm, if_pos rfl, zero_sub]
+            ite_eq_right hp.ne_zero.symm, ite_eq_left rfl, zero_sub]
         rw [hc0, Odd.neg_one_pow hp_odd, neg_one_mul, neg_neg] at h1
         exact h1
       -- β is not an r-th power in K for any prime r ∣ m
@@ -820,7 +808,6 @@ theorem irreducible_X_pow_sub_C_of_odd :
 /-- **Irreducibility of $\Phi_{2e}(A X^k)$ over $\mathbb{Q}$:** for odd $e \ge 1$, odd $k \ge 1$,
 and $A \ge 1$, if every prime $p \mid k$ satisfies $p \nmid \varphi(2 e)$ and fails to divide
 $v_q(A)$ for some prime $q$, then $\Phi_{2e}(A X^k)$ is irreducible in $\mathbb{Q}[X]$. -/
-@[category research solved, AMS 11 12]
 theorem irreducible_cyclotomic_comp_mul_X_pow {e k A : ℕ}
     (he_odd : Odd e) (hk_odd : Odd k) (hA : 1 ≤ A)
     (hp_cond : ∀ p : ℕ, p.Prime → p ∣ k →
@@ -925,7 +912,6 @@ theorem irreducible_cyclotomic_comp_mul_X_pow {e k A : ℕ}
 whose prime factors exceed any threshold $P_0$ and avoid $1 \pmod q$ for every odd prime $q \le P_0$.
 Note: `cyclotomic_carry_of_two_mul_lt_three_totient` already clears every proper divisor $e \mid g$
 with $\varphi(e)/e > 2/3$, and `cyclotomic_165_all_divisors_carry` witnesses $P_0 = 2$ with $g = 165$. -/
-@[category API, AMS 11]
 def CyclotomicCarryExponents : Prop :=
   ∀ P₀ : ℕ, ∃ g : ℕ, 3 ≤ g ∧ Odd g ∧ Squarefree g ∧
     (∀ p : ℕ, p.Prime → p ∣ g → P₀ < p ∧ ∀ q ≤ P₀, q.Prime → Odd q → ¬ (q ∣ p - 1)) ∧
@@ -933,7 +919,6 @@ def CyclotomicCarryExponents : Prop :=
       ((Nat.divisors g).toList.map (fun e => Polynomial.cyclotomic (2 * e) ℤ))
 
 /-- Helper: produce $L$ distinct primes all strictly greater than $L$. -/
-@[category API, AMS 11]
 private lemma exists_distinct_primes_gt (L : ℕ) :
     ∃ q : Fin L → ℕ, (∀ j, (q j).Prime ∧ L < q j) ∧ Function.Injective q := by
   have hgen : ∀ n B : ℕ, ∃ q : Fin n → ℕ, (∀ j, (q j).Prime ∧ B < q j) ∧ Function.Injective q := by
@@ -967,7 +952,6 @@ private lemma exists_distinct_primes_gt (L : ℕ) :
 /-- Helper: inductively select $L$ pairwise coprime odd squarefree carry-passing exponents
 $g_0, \dots, g_{L-1}$ with all prime factors $> P_{\max}$ and $p \nmid (r - 1)$ for all primes
 $p \mid g_i$ and $r \mid g_j$ ($i \neq j$). -/
-@[category API, AMS 11]
 private lemma exists_pairwise_coprime_carry_exponents (hExp : CyclotomicCarryExponents)
     (L Pmax : ℕ) :
     ∃ g : Fin L → ℕ,
@@ -1035,7 +1019,6 @@ private lemma exists_pairwise_coprime_carry_exponents (hExp : CyclotomicCarryExp
 
 /-- Helper: small-prime carry clearing lemma. If $p^{E + B} \mid M + p^E$ and $0 < c < p^E / 2$,
 then $v_p\binom{2(M+c)}{M+c} \ge B$ and $v_p(M + c) = v_p(c)$. -/
-@[category API, AMS 11]
 private lemma small_prime_carry_of_mod_eq {p E B M c : ℕ}
     (hp : p.Prime) (hE : 2 * c < p ^ E) (hc : 0 < c)
     (hM : p ^ (E + B) ∣ M + p ^ E) :
@@ -1108,7 +1091,6 @@ private lemma small_prime_carry_of_mod_eq {p E B M c : ℕ}
 
 /-- Helper: given prime $p$, $B \ge 1$, $u$ coprime to $p$, and $G$ coprime to $\varphi(p^B)$,
 there exists $r \in \mathbb{N}$ such that $p^B \mid u r^G + 1$. -/
-@[category API, AMS 11]
 private lemma exists_neg_one_pow_root_mod_prime_pow {p B G u : ℕ}
     (hp : p.Prime) (_hB : 1 ≤ B) (hcop_u : Nat.Coprime p u)
     (hcop_G : Nat.Coprime G (p ^ B).totient) :
@@ -1163,7 +1145,6 @@ private lemma exists_neg_one_pow_root_mod_prime_pow {p B G u : ℕ}
 
 /-- Helper: affine linear substitution $X \mapsto Q X + r_0$ ($Q \neq 0$) preserves
 irreducibility over $\mathbb{Q}$. -/
-@[category API, AMS 11 12]
 private lemma irreducible_comp_linear_rat {P : Polynomial ℚ} (hP : Irreducible P)
     {Q r₀ : ℚ} (hQ : Q ≠ 0) :
     Irreducible (P.comp (Polynomial.C Q * Polynomial.X + Polynomial.C r₀)) := by
@@ -1222,7 +1203,6 @@ private lemma irreducible_comp_linear_rat {P : Polynomial ℚ} (hP : Irreducible
 
 /-- Helper: if $P \in \mathbb{Z}[X]$ has no fixed prime divisor (for every prime $p$ there exists
 $w \in \mathbb{Z}$ with $p \nmid P(w)$), then $P$ is primitive. -/
-@[category API, AMS 11]
 private lemma isPrimitive_of_no_fixed_prime_divisor {P : Polynomial ℤ}
     (hadm : ∀ p : ℕ, p.Prime → ∃ w : ℤ, ¬ ((p : ℤ) ∣ P.eval w)) :
     P.IsPrimitive := by
@@ -1250,7 +1230,6 @@ private lemma isPrimitive_of_no_fixed_prime_divisor {P : Polynomial ℤ}
 
 /-- Helper: composition with a positive-LC polynomial $h$ of degree $\ge 1$ and scaling by a
 positive integer $c > 0$ preserves the negative-LC carry condition. -/
-@[category API, AMS 11]
 private lemma carryPassing_comp_pos_lc {N P A R h : Polynomial ℤ} {k c : ℕ}
     (hc : 0 < c) (hAlc : 0 < A.leadingCoeff) (hRlc : R.leadingCoeff < 0)
     (hdeg : R.natDegree < k * P.natDegree) (heq : N = A * P ^ k + R)
@@ -1280,7 +1259,6 @@ private lemma carryPassing_comp_pos_lc {N P A R h : Polynomial ℤ} {k c : ℕ}
 
 /-- Helper: distinct polynomials $P_1, P_2 \in \mathbb{Z}[X]$ with positive leading coefficients
 eventually have distinct positive evaluations. -/
-@[category API, AMS 11]
 private lemma distinct_irred_polys_eventually_ne_eval {P₁ P₂ : Polynomial ℤ}
     (hlc1 : 0 < P₁.leadingCoeff) (hlc2 : 0 < P₂.leadingCoeff) (hne : P₁ ≠ P₂) :
     ∃ Z₀ : ℕ, ∀ z ≥ Z₀, (P₁.eval (z : ℤ)).natAbs ≠ (P₂.eval (z : ℤ)).natAbs := by
@@ -1304,13 +1282,11 @@ private lemma distinct_irred_polys_eventually_ne_eval {P₁ P₂ : Polynomial �
   exact hZ₃ z (le_trans (le_max_right _ _) hz) (by omega)
 
 /-- Helper: product of `s.toList.map f` equals `∏ x ∈ s, f x`. -/
-@[category API, AMS 11]
 private lemma list_map_prod_toList {α M : Type*} [CommMonoid M] (s : Finset α) (f : α → M) :
     (s.toList.map f).prod = ∏ x ∈ s, f x := by
   rw [Finset.prod_eq_multiset_prod, ← Multiset.prod_coe, ← Multiset.map_coe, Finset.coe_toList]
 
 /-- Helper: product of `l.flatMap f` equals `(l.map (fun x => (f x).prod)).prod`. -/
-@[category API, AMS 11]
 private lemma list_prod_flatMap {α M : Type*} [Monoid M] (l : List α) (f : α → List M) :
     (l.flatMap f).prod = (l.map (fun x => (f x).prod)).prod := by
   induction l with
@@ -1327,7 +1303,6 @@ $$M_L(w) + (K + j) = (K + j) \cdot \left(\left(A_j (Q w + r_0)^{k_j}\right)^{g_j
 proves irreducibility of every factor $\Phi_{2e}(A_j (Q w + r_0)^{k_j})$ in $\mathbb{Z}[w]$,
 admissibility (no fixed prime divisor), small-prime carry clearing for all $p \mid (K + j)$,
 and large-prime carry passing via `poly_neg_lc_base_carry_eventually`. -/
-@[category research solved, AMS 11 12]
 theorem erdos_389_of_schinzel_H_and_cyclotomic_exponents
     (hH : SchinzelHypothesisH) (hExp : CyclotomicCarryExponents) :
     ∀ n ≥ 1, ∀ k₀ : ℕ, ∃ k ≥ max k₀ 1,
@@ -1355,7 +1330,7 @@ theorem erdos_389_of_schinzel_H_and_cyclotomic_exponents
   let Qq : ℕ := ∏ j : Fin L, (q j) ^ 2
   let K : ℕ := K₀ + Qq
   have hK_pos : 1 ≤ K := by
-    have : 1 ≤ Qq := Finset.one_le_prod' (fun j _ => pow_pos (hq_pr j).1.pos 2)
+    have : 1 ≤ Qq := Finset.one_le_prod (fun j _ => pow_pos (hq_pr j).1.pos 2)
     omega
   have hK_mod : ∀ j : Fin L, K + j.val ≡ q j [MOD (q j) ^ 2] := by
     intro j
@@ -1420,7 +1395,7 @@ theorem erdos_389_of_schinzel_H_and_cyclotomic_exponents
   obtain ⟨g, hg_basic, hg_gt, hg_cop, hg_ncong, hg_carry⟩ :=
     exists_pairwise_coprime_carry_exponents hExp L Pmax
   let G : ℕ := ∏ j : Fin L, g j
-  have hG_pos : 1 ≤ G := Finset.one_le_prod' (fun j _ => by have := (hg_basic j).1; omega)
+  have hG_pos : 1 ≤ G := Finset.one_le_prod (fun j _ => by have := (hg_basic j).1; omega)
   have hG_odd : Odd G := by
     have : ∀ s : Finset (Fin L), Odd (∏ j ∈ s, g j) := by
       intro s
@@ -1641,7 +1616,7 @@ theorem erdos_389_of_schinzel_H_and_cyclotomic_exponents
     let r_loc : ℕ → ℕ := fun p => if hp : p ∈ S_pr then (hr_each p hp).choose else 0
     have hr_loc : ∀ p : ℕ, p ∈ S_pr → p ^ B ∣ (C / p ^ (E p)) * (r_loc p) ^ G + 1 := by
       intro p hp
-      simp only [r_loc, dif_pos hp]
+      simp only [r_loc, dite_eq_left hp]
       exact (hr_each p hp).choose_spec
     obtain ⟨r₀, hr₀⟩ := Nat.chineseRemainderOfList r_loc Q_mod S_pr.toList hS_pw
     refine ⟨r₀, fun p hpS => ?_⟩

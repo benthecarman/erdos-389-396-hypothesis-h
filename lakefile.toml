@@ -7,14 +7,13 @@ autoImplicit = false
 relaxedAutoImplicit = false
 
 [[require]]
-name = "formal_conjectures"
-git = "https://github.com/google-deepmind/formal-conjectures"
-rev = "f606af160664c5a10952e9a957b100a1cd45bbeb"
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
 
 [[lean_lib]]
 name = "Erdos389396"
 globs = ["Erdos389396.+"]
-
 
 [[lean_lib]]
 name = "Challenge"
@@ -26,3 +25,11 @@ warn.sorry = false
 name = "Solution"
 globs = ["Solution"]
 
+[[lean_lib]]
+name = "FormalConjecturesUtil"
+
+[[lean_lib]]
+name = "FormalConjectures"
+globs = ["FormalConjectures.+"]
+[lean_lib.leanOptions]
+warn.sorry = false

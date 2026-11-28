@@ -75,7 +75,6 @@ open scoped BigOperators
 
 /-! ### Section 1: Elementary helpers (polynomial evaluation, Capelli, and carry bands) -/
 
-@[category API, AMS 11]
 private lemma eval_int_pos_eventually'' (f : Polynomial ℤ) (hpos : 0 < f.leadingCoeff) :
     ∃ Z₀ : ℕ, ∀ z ≥ Z₀, 0 < f.eval (z : ℤ) := by
   have hf_ne : f ≠ 0 := by intro h0; rw [h0] at hpos; simp at hpos
@@ -123,7 +122,6 @@ private lemma eval_int_pos_eventually'' (f : Polynomial ℤ) (hpos : 0 < f.leadi
       rw [this]; exact mul_le_mul_of_nonneg_right hleadz hpow_pos.le
     nlinarith
 
-@[category API, AMS 11]
 private lemma one_le_padicValNat_centralBinom_of_safe_band' {p N j a : ℕ}
     (hp : p.Prime) (hN : 0 < N) (hj : 1 ≤ j)
     (hlo : (2 * a + 1) * p ^ j ≤ 2 * N) (hhi : 2 * N < 2 * (a + 1) * p ^ j) :
@@ -169,7 +167,6 @@ If $M_0 \cdot N(w) = Q_0(w) \cdot P(w)^2 + R_0(w)$ in $\mathbb{Z}[w]$ with $M_0 
 $\mathrm{lc}(P) > 0$, $\mathrm{lc}(Q_0) > 0$, $\deg R_0 < 2 \deg P$, and $Q_0(w) \equiv u \pmod{M_0}$
 for all $w \in \mathbb{N}$ where $M_0 < 2 u < 2 M_0$, then for all sufficiently large $w \in \mathbb{N}$
 with $P(w)$ prime we have $v_{P(w)}\binom{2 N(w)}{N(w)} \ge 1$. -/
-@[category research solved, AMS 11]
 theorem poly_frac_quot_base_carry_eventually
     (N P Q₀ R₀ : Polynomial ℤ) (M₀ u : ℕ)
     (hM₀ : 1 ≤ M₀) (hlo_u : M₀ < 2 * u) (hhi_u : u < M₀)
@@ -264,7 +261,6 @@ theorem poly_frac_quot_base_carry_eventually
 /-! ### Section 2: Aurifeuillian factorization of $p^p Y^{2p} + 1$ for every prime $p \equiv 3 \pmod 4$ -/
 
 /-- Helper: coefficients of `∏ i ∈ s, (X - C (r i))` at degrees `card s`, `card s - 1`, `card s - 2`. -/
-@[category API, AMS 11]
 private lemma prod_X_sub_C_top_coeffs {F : Type*} [Field F] [CharZero F]
     {ι : Type*} [DecidableEq ι] (s : Finset ι) (r : ι → F) :
     let P : Polynomial F := ∏ i ∈ s, (Polynomial.X - Polynomial.C (r i))
@@ -320,7 +316,6 @@ private lemma prod_X_sub_C_top_coeffs {F : Type*} [Field F] [CharZero F]
         linear_combination hPprev2
 
 /-- Helper: product of `(T + C (ζ^a))` over `a : ZMod p` equals `T^p + 1` for odd prime `p`. -/
-@[category API, AMS 11]
 private lemma prod_add_zmodChar_eq_pow_add_one {K : Type*} [Field K] {p : ℕ}
     [Fact p.Prime] (hp : p.Prime) (hp_odd : Odd p)
     {ζ : K} (hζ : IsPrimitiveRoot ζ p) (T : Polynomial K) :
@@ -376,7 +371,6 @@ private lemma prod_add_zmodChar_eq_pow_add_one {K : Type*} [Field K] {p : ℕ}
   linear_combination -hcomp
 
 /-- Helper: coefficients of `P.comp (-X)` are `(-1)^k * P.coeff k`. -/
-@[category API, AMS 11]
 private lemma coeff_comp_neg_X (P : Polynomial ℤ) (k : ℕ) :
     (P.comp (-Polynomial.X)).coeff k = (-1 : ℤ) ^ k * P.coeff k := by
   rw [Polynomial.comp_eq_sum_left, Polynomial.sum_def, Polynomial.finsetSum_coeff]
@@ -396,7 +390,6 @@ private lemma coeff_comp_neg_X (P : Polynomial ℤ) (k : ℕ) :
   · simp only [hk, ↓reduceIte, Polynomial.notMem_support_iff.mp hk, mul_zero]
 
 /-- Helper: remainder degree drop for an integer polynomial `S` with the Aurifeuillian top 3 coefficients. -/
-@[category API, AMS 11]
 private lemma aurifeuillian_rem_deg_lt {p : ℕ} (hp3 : p % 4 = 3)
     (S : Polynomial ℤ) (ε : ℤ) (hε : ε ^ 2 = 1)
     (hSd : S.natDegree = p - 1)
@@ -559,7 +552,6 @@ There exist integer polynomials $L_p, M_p \in \mathbb{Z}[Y]$ such that:
 5. With $Q_L(Y) = p Y^2 + 2 p Y + (2 p + 1)$ and $Q_M(Y) = p Y^2 - 2 p Y + (2 p + 1)$,
    $\deg((p^p Y^{2p} + 1) - Q_L \cdot L_p^2) < 2(p - 1)$ and
    $\deg((p^p Y^{2p} + 1) - Q_M \cdot M_p^2) < 2(p - 1)$. -/
-@[category research solved, AMS 11]
 theorem exists_aurifeuillian_factors {p : ℕ} (hp : p.Prime) (hp3 : p % 4 = 3) :
     ∃ L_p M_p : Polynomial ℤ,
       (Polynomial.C (p : ℤ) * Polynomial.X ^ 2 + 1) * L_p * M_p =
@@ -877,7 +869,7 @@ theorem exists_aurifeuillian_factors {p : ℕ} (hp : p.Prime) (hp3 : p % 4 = 3) 
       convert h1 using 1
       simp; ring
     have hint_Q : IsIntegral ℤ (-((p : ℚ) ^ ((p - 1) / 2) * f_monic.coeff i)) :=
-      (isIntegral_algebraMap_iff (algebraMap ℚ K).injective).mp hint_K
+      (isIntegral_algebraMap_iff (A := ℚ) (B := K)).mp hint_K
     obtain ⟨z₀, hz₀⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint_Q
     refine ⟨-z₀, ?_⟩
     have hz₀' : (z₀ : ℚ) = -((p : ℚ) ^ ((p - 1) / 2) * f_monic.coeff i) := hz₀
@@ -886,8 +878,8 @@ theorem exists_aurifeuillian_factors {p : ℕ} (hp : p.Prime) (hp3 : p % 4 = 3) 
   have hcZ_spec : ∀ i, (cZ i : ℚ) = (p : ℚ) ^ ((p - 1) / 2) * f_monic.coeff i := by
     intro i
     by_cases hi : i ≤ p - 1
-    · simp only [cZ, if_pos hi]; exact (hcoeff_Z i).choose_spec
-    · simp only [cZ, if_neg hi, Int.cast_zero]
+    · simp only [cZ, ite_eq_left hi]; exact (hcoeff_Z i).choose_spec
+    · simp only [cZ, ite_eq_right hi, Int.cast_zero]
       rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by omega : f_monic.natDegree < i), mul_zero]
   let L_p : Polynomial ℤ := ∑ i ∈ Finset.range p, Polynomial.C (cZ i) * Polynomial.X ^ i
   have hLp_coeff : ∀ i, L_p.coeff i = cZ i := by
@@ -1106,7 +1098,6 @@ theorem exists_aurifeuillian_factors {p : ℕ} (hp : p.Prime) (hp3 : p % 4 = 3) 
 /-! ### Section 3: Irreducibility of $L_p(A X^k)$, $M_p(A X^k)$, and $p A^2 X^{2k} + 1$ over $\mathbb{Q}$ -/
 
 /-- Helper: Capelli composition criterion via `AdjoinRoot` (for monic irreducible `f ∈ F[X]`). -/
-@[category API, AMS 11]
 private lemma irreducible_comp_C_mul_X_pow_of_adjoinRoot' {F : Type*} [Field F]
     {f : Polynomial F} [hf_irr : Fact (Irreducible f)] (hf_monic : f.Monic)
     {a : F} (ha : a ≠ 0) {k : ℕ} (hk : 1 ≤ k)
@@ -1218,7 +1209,6 @@ private lemma irreducible_comp_C_mul_X_pow_of_adjoinRoot' {F : Type*} [Field F]
 
 /-- Irreducibility of $L_p(A X^k)$ and $M_p(A X^k)$ over $\mathbb{Q}$ when $k$ is odd and every
 prime $r \mid k$ satisfies $r \neq p$, $r \nmid (p - 1)$, and $r \nmid v_r(A)$. -/
-@[category research solved, AMS 11]
 theorem irreducible_aurifeuillian_comp_mul_X_pow
     {p k A : ℕ} (hp : p.Prime) (hk_odd : Odd k) (hA : 1 ≤ A)
     {S : Polynomial ℤ}
@@ -1372,7 +1362,6 @@ theorem irreducible_aurifeuillian_comp_mul_X_pow
 
 /-- Irreducibility of $p A^2 X^{2 k} + 1$ over $\mathbb{Q}$ when $k$ is odd and every
 prime $r \mid k$ satisfies $r \neq p$ and $r \nmid v_r(A)$. -/
-@[category research solved, AMS 11]
 theorem irreducible_p_A_sq_X_pow_two_mul_add_one
     {p k A : ℕ} (hp : p.Prime) (hk_odd : Odd k) (hA : 1 ≤ A)
     (hr_cond : ∀ r : ℕ, r.Prime → r ∣ k → r ≠ p ∧ ¬ (r ∣ padicValNat r A)) :
@@ -1514,14 +1503,12 @@ theorem irreducible_p_A_sq_X_pow_two_mul_add_one
 /-! ### Section 4: Hensel lifting and base-$p_j$ carry clearing -/
 
 /-- Helper: multiplying a congruence `a ≡ b [MOD m]` by `c` scales the modulus to `m * c`. -/
-@[category API, AMS 11]
 private lemma nat_modEq_mul_right_mod {a b m c : ℕ} (h : a ≡ b [MOD m]) :
     a * c ≡ b * c [MOD m * c] := by
   rw [Nat.ModEq, Nat.mul_mod_mul_right, Nat.mul_mod_mul_right, h]
 
 /-- Helper: first-order binomial expansion `(x + d)^m ≡ x^m + m * x^(m-1) * d` mod `M`
 whenever `M ∣ d^2`. -/
-@[category API, AMS 11]
 private lemma pow_add_first_order_modEq {x d m M : ℕ} (hm : 1 ≤ m) (hd2 : M ∣ d ^ 2) :
     (x + d) ^ m ≡ x ^ m + m * x ^ (m - 1) * d [MOD M] := by
   rw [add_comm x d, add_pow]
@@ -1549,7 +1536,6 @@ private lemma pow_add_first_order_modEq {x d m M : ℕ} (hm : 1 ≤ m) (hd2 : M 
     _ = x ^ m + m * x ^ (m - 1) * d := add_zero _
 
 /-- Hensel lifting for $C x^{2 G} \equiv R \pmod{r^N}$ at an odd prime $r \nmid G C x_0$. -/
-@[category API, AMS 11]
 private lemma hensel_lift_pow_odd {r C G x₀ R : ℕ} (hr : r.Prime) (hr_odd : r ≠ 2)
     (hG : ¬ r ∣ G) (hC : ¬ r ∣ C) (hx₀ : ¬ r ∣ x₀) :
     ∀ e N : ℕ, 1 ≤ e → e ≤ N →
@@ -1650,7 +1636,6 @@ private lemma hensel_lift_pow_odd {r C G x₀ R : ℕ} (hr : r.Prime) (hr_odd : 
 
 /-- Hensel lifting at $r = 2$: if $e \ge 2$, $2 \nmid G C x_0$, and $C x_0^{2 G} \equiv R \pmod{2^{e+1}}$,
 then for every $N \ge e + 1$ there exists $x \equiv x_0 \pmod{2^e}$ with $C x^{2 G} \equiv R \pmod{2^N}$. -/
-@[category API, AMS 11]
 private lemma hensel_lift_pow_two {C G x₀ R : ℕ}
     (hG : Odd G) (hC : Odd C) (hx₀ : Odd x₀) :
     ∀ e N : ℕ, 2 ≤ e → e + 1 ≤ N →
@@ -1724,7 +1709,6 @@ private lemma hensel_lift_pow_two {C G x₀ R : ℕ}
 /-- **Base-$p_j$ carry lemma from $M_0 N \equiv p_j \pmod{p_j^3}$:**
 If $p$ is an odd prime, $M_0 > 4 y^4$, $p y^2 \equiv -1 \pmod{M_0}$, and $M_0 N \equiv p \pmod{p^3}$,
 then $v_p\binom{2 N}{N} \ge 1$ (either the $p^1$-digit or the $p^2$-digit of $N$ is $\ge p/2$). -/
-@[category research solved, AMS 11]
 theorem base_p_carry_of_mul_mod_cube {p M₀ y N : ℕ}
     (hp : p.Prime) (_hp_odd : p ≠ 2) (hN : 0 < N)
     (hy : 1 ≤ y) (hM₀ : 4 * y ^ 4 < M₀)
@@ -1846,7 +1830,6 @@ theorem base_p_carry_of_mul_mod_cube {p M₀ y N : ℕ}
 /-! ### Section 5: Complete proof of `SchinzelHypothesisH → Erdos389.erdos_389` -/
 
 /-- Helper: $N \mid \binom{2N}{N}$ iff $v_p(N) \le v_p\binom{2N}{N}$ for every prime $p$. -/
-@[category API, AMS 11]
 private lemma centralBinomDvd_iff_padicVal_le' {N : ℕ} (hN : 0 < N) :
     N ∣ Nat.centralBinom N ↔
       ∀ p : ℕ, p.Prime → padicValNat p N ≤ padicValNat p (Nat.centralBinom N) := by
@@ -1862,7 +1845,6 @@ private lemma centralBinomDvd_iff_padicVal_le' {N : ℕ} (hN : 0 < N) :
     · rw [Nat.factorization_eq_zero_of_not_prime _ hp]; exact Nat.zero_le _
 
 /-- Helper: Kummer carry count formula for `padicValNat p (Nat.centralBinom N)`. -/
-@[category API, AMS 11]
 private lemma padicValNat_centralBinom_eq_count' {p N K : ℕ} (hp : p.Prime)
     (hN : 0 < N) (hK : 2 * N < p ^ K) :
     padicValNat p (Nat.centralBinom N) =
@@ -1879,7 +1861,6 @@ private lemma padicValNat_centralBinom_eq_count' {p N K : ℕ} (hp : p.Prime)
 
 /-- Helper: small-prime carry clearing lemma. If $p^{E + B} \mid M + p^E$ and $0 < c < p^E / 2$,
 then $v_p\binom{2(M+c)}{M+c} \ge B$ and $v_p(M + c) = v_p(c)$. -/
-@[category API, AMS 11]
 private lemma small_prime_carry_of_mod_eq' {p E B M c : ℕ}
     (hp : p.Prime) (hE : 2 * c < p ^ E) (hc : 0 < c)
     (hM : p ^ (E + B) ∣ M + p ^ E) :
@@ -1952,7 +1933,6 @@ private lemma small_prime_carry_of_mod_eq' {p E B M c : ℕ}
 
 /-- Helper: affine linear substitution $X \mapsto Q X + r_0$ ($Q \neq 0$) preserves
 irreducibility over $\mathbb{Q}$. -/
-@[category API, AMS 11 12]
 private lemma irreducible_comp_linear_rat' {P : Polynomial ℚ} (hP : Irreducible P)
     {Q r₀ : ℚ} (hQ : Q ≠ 0) :
     Irreducible (P.comp (Polynomial.C Q * Polynomial.X + Polynomial.C r₀)) := by
@@ -2010,7 +1990,6 @@ private lemma irreducible_comp_linear_rat' {P : Polynomial ℚ} (hP : Irreducibl
     · right; have := hb.map e.toMonoidHom; simpa [RingEquiv.apply_symm_apply] using this
 
 /-- Helper: if $P \in \mathbb{Z}[X]$ has no fixed prime divisor, then $P$ is primitive. -/
-@[category API, AMS 11]
 private lemma isPrimitive_of_no_fixed_prime_divisor' {P : Polynomial ℤ}
     (hadm : ∀ p : ℕ, p.Prime → ∃ w : ℤ, ¬ ((p : ℤ) ∣ P.eval w)) :
     P.IsPrimitive := by
@@ -2034,7 +2013,6 @@ private lemma isPrimitive_of_no_fixed_prime_divisor' {P : Polynomial ℤ}
 
 /-- Helper: distinct polynomials $P_1, P_2 \in \mathbb{Z}[X]$ with positive leading coefficients
 eventually have distinct positive evaluations. -/
-@[category API, AMS 11]
 private lemma distinct_irred_polys_eventually_ne_eval' {P₁ P₂ : Polynomial ℤ}
     (hlc1 : 0 < P₁.leadingCoeff) (hlc2 : 0 < P₂.leadingCoeff) (hne : P₁ ≠ P₂) :
     ∃ Z₀ : ℕ, ∀ z ≥ Z₀, (P₁.eval (z : ℤ)).natAbs ≠ (P₂.eval (z : ℤ)).natAbs := by
@@ -2058,7 +2036,6 @@ private lemma distinct_irred_polys_eventually_ne_eval' {P₁ P₂ : Polynomial �
   exact hZ₃ z (le_trans (le_max_right _ _) hz) (by omega)
 
 /-- Helper: binomial cubic decomposition of $(U - 1)^p + 1$ for odd $p \ge 3$. -/
-@[category API, AMS 11]
 private lemma odd_pow_sub_one_add_one_decomp {p : ℕ} (hp3 : 3 ≤ p) (hp_odd : Odd p)
     (U : Polynomial ℤ) :
     ∃ H : Polynomial ℤ,
@@ -2138,7 +2115,6 @@ private lemma odd_pow_sub_one_add_one_decomp {p : ℕ} (hp3 : 3 ≤ p) (hp_odd :
 
 /-- Helper: construct the modulus $M_0$, odd prime $y$, residue $a \equiv 3 \pmod 4$, and
 fractional-quotient residues $u_L, u_M \in (M_0/2, M_0)$ for a run of length $L \ge 1$. -/
-@[category API, AMS 11]
 private lemma exists_aurifeuillian_modulus (L : ℕ) :
     ∃ M₀ y a uL uM : ℕ,
       8 ∣ M₀ ∧
@@ -2420,7 +2396,6 @@ private lemma exists_aurifeuillian_modulus (L : ℕ) :
 /-- Helper: construct the arithmetic progression of $L$ primes $p_j = K + M_0 j \equiv 3 \pmod 4$,
 Balog–Wooley exponents $(G, k_j, C, A_j)$, Hensel-lifted modulus and residue $(Q, r_0)$, parity bit
 $\beta$, and small-prime denominators $D_j$ for the Aurifeuillian family. -/
-@[category API, AMS 11]
 private lemma exists_aurifeuillian_bw_setup (hH : SchinzelHypothesisH)
     {L M₀ y a : ℕ} (hL1 : 1 ≤ L) (h8_M₀ : 8 ∣ M₀)
     (hpr_dvd_M₀ : ∀ r : ℕ, r.Prime → r ≤ max L 4 → r ∣ M₀)
@@ -2643,7 +2618,7 @@ private lemma exists_aurifeuillian_bw_setup (hH : SchinzelHypothesisH)
     omega
   -- Balog–Wooley exponents G, k_j, E_i, C, sqrtC, A_j
   let G : ℕ := ∏ j : Fin L, p_ap j
-  have hG_pos : 1 ≤ G := Finset.one_le_prod' (fun j _ => (hp_pr j).pos)
+  have hG_pos : 1 ≤ G := Finset.one_le_prod (fun j _ => (hp_pr j).pos)
   have hG_odd : Odd G := by
     have : ∀ s : Finset (Fin L), Odd (∏ j ∈ s, p_ap j) := by
       intro s
@@ -3118,7 +3093,7 @@ private lemma exists_aurifeuillian_bw_setup (hH : SchinzelHypothesisH)
   let x_loc : ℕ → ℕ := fun r => if hr : r ∈ S_M0 then (hlift_each r hr).choose else 0
   have hx_loc : ∀ r (hr : r ∈ S_M0),
       x_loc r ≡ r₀0 [MOD r ^ e_M0 r] ∧ C * (x_loc r) ^ (2 * G) ≡ target r [MOD r ^ (e_M0 r + 2 * E_sm)] := by
-    intro r hr; simp only [x_loc, dif_pos hr]; exact (hlift_each r hr).choose_spec
+    intro r hr; simp only [x_loc, dite_eq_left hr]; exact (hlift_each r hr).choose_spec
   let Q_mod : ℕ → ℕ := fun r => r ^ (e_M0 r + 2 * E_sm)
   have hSM_pw : List.Pairwise (Function.onFun Nat.Coprime Q_mod) S_M0.toList := by
     rw [List.pairwise_iff_getElem]
@@ -3353,7 +3328,6 @@ private lemma exists_aurifeuillian_bw_setup (hH : SchinzelHypothesisH)
 
 /-- Helper (a) for a single member of the Aurifeuillian run: base-$P^*_0(w)$ Kummer carry via
 `poly_neg_lc_base_carry_eventually` at exponent $3$. -/
-@[category API, AMS 11]
 private lemma aurifeuillian_member_P0_carry
     {M₀ p k D : ℕ} {Lf Mf Np P0 Yp : Polynomial ℤ}
     (hM₀_pos : 0 < M₀) (hp_pr : p.Prime) (hp_mod4 : p % 4 = 3) (hp_odd : Odd p)
@@ -3439,7 +3413,6 @@ private lemma aurifeuillian_member_P0_carry
 /-- Helper (b) for a single member of the Aurifeuillian run: base-$L_p(Y(w))$ and base-$M_p(Y(w))$
 Kummer carries via `poly_frac_quot_base_carry_eventually`, plus eventual pairwise distinctness and
 lower bounds $> p + M_0 + D$ for the three polynomial factors. -/
-@[category API, AMS 11]
 private lemma aurifeuillian_member_LM_carries
     {M₀ y a uL uM Q r₀ p k A D : ℕ} {Lf Mf Np P0 Yp : Polynomial ℤ}
     (h8_M₀ : 8 ∣ M₀)
@@ -3668,7 +3641,6 @@ private lemma aurifeuillian_member_LM_carries
 /-- Helper (c): for a single member $j$ of the Aurifeuillian Balog–Wooley run, all four prime types
 ($r \mid M_0$, $p$, $P^*_0(w)$, $L_p(Y(w))$, $M_p(Y(w))$) clear their Kummer carries for all
 sufficiently large $w$ at which the 3 polynomial factors are prime. -/
-@[category API, AMS 11]
 private lemma aurifeuillian_member_eventually_mem_A
     {M₀ y a uL uM K G C Q r₀ p k A D jval : ℕ}
     {Lf Mf Np P0 Yp : Polynomial ℤ}
@@ -3815,7 +3787,6 @@ threshold $N_0$ there exist $N \ge N_0$ and $\beta \le 1$ such that:
 1. $N + j \in \mathcal{A}$ for every $0 \le j < L$, and
 2. for every $0 \le j < L$ and every prime $r \le L$,
    $2 L + 4 \le v_r\binom{2(N + j)}{N + j}$ and $v_r(N + j) = v_r(L + 1 + \beta + j)$. -/
-@[category research solved, AMS 11 12]
 theorem infinitely_many_runs_in_A_with_small_primes_of_schinzel_H (hH : SchinzelHypothesisH) :
     ∀ L N₀ : ℕ, ∃ N ≥ N₀, ∃ β ≤ 1,
       (∀ j < L, N + j ∈ CentralBinomDvdSet) ∧
@@ -4103,7 +4074,7 @@ theorem infinitely_many_runs_in_A_with_small_primes_of_schinzel_H (hH : Schinzel
     have hv1 : 1 ≤ padicValNat r u0_quot := one_le_padicValNat_of_dvd hu0_pos.ne' hr_u0
     have hv_eq := congrArg (padicValNat r) hu0_quot
     rw [hv_U0 r hr_pr hrM, padicValNat.mul (mul_ne_zero hM₀_pos.ne' (hD_pos j).ne') hu0_pos.ne',
-      padicValNat.mul hM₀_pos.ne' (hD_pos j).ne', hv_D j r hr_pr, if_pos hrM] at hv_eq
+      padicValNat.mul hM₀_pos.ne' (hD_pos j).ne', hv_D j r hr_pr, ite_eq_left hrM] at hv_eq
     omega
   choose P0_fac hP0_eq hP0_cop using hP0_ex
   -- Step 8: Define the 3L polynomials and verify admissibility, irreducibility, positive LC
@@ -4414,7 +4385,6 @@ theorem infinitely_many_runs_in_A_with_small_primes_of_schinzel_H (hH : Schinzel
 Assuming ONLY `SchinzelHypothesisH`, for every run length $L$ and threshold $N_0$ there exists
 $N \ge N_0$ such that $N + j \in \mathcal{A}$ (i.e., $N + j \mid \binom{2(N+j)}{N+j}$) for all
 $0 \le j < L$. -/
-@[category research solved, AMS 11 12]
 theorem infinitely_many_runs_in_A_of_schinzel_H (hH : SchinzelHypothesisH) :
     ∀ L N₀ : ℕ, ∃ N ≥ N₀, ∀ j < L, N + j ∈ CentralBinomDvdSet := by
   intro L N₀
@@ -4426,7 +4396,6 @@ theorem infinitely_many_runs_in_A_of_schinzel_H (hH : SchinzelHypothesisH) :
 Assuming ONLY Schinzel's Hypothesis H (with zero auxiliary hypotheses), for every $n \ge 1$ there
 exist infinitely many $k \ge 1$ such that
 $$\prod_{i=0}^{k-1} (n + i) \;\Big|\; \prod_{i=0}^{k-1} (n + k + i).$$ -/
-@[category research solved, AMS 11 12]
 theorem erdos_389_of_schinzel_H (hH : SchinzelHypothesisH) :
     ∀ n ≥ 1, ∀ k₀ : ℕ, ∃ k ≥ max k₀ 1,
       ∏ i ∈ Finset.range k, (n + i) ∣ ∏ i ∈ Finset.range k, (n + k + i) :=
@@ -4436,7 +4405,6 @@ theorem erdos_389_of_schinzel_H (hH : SchinzelHypothesisH) :
 /-- **Verbatim corollary matching `Erdos389.erdos_389`:**
 Assuming ONLY `SchinzelHypothesisH`, for every $n \ge 1$ there exists $k \ge 1$ such that
 $\prod_{i=0}^{k-1} (n + i) \mid \prod_{i=0}^{k-1} (n + k + i)$. -/
-@[category research solved, AMS 11 12]
 theorem erdos_389_of_schinzel_H_statement (hH : SchinzelHypothesisH) :
     ∀ n ≥ 1, ∃ k ≥ 1,
       ∏ i ∈ Finset.range k, (n + i) ∣ ∏ i ∈ Finset.range k, (n + k + i) := by

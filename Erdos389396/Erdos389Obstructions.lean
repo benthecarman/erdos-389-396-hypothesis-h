@@ -83,7 +83,6 @@ open Finset
 /- ### Section 1: Obstructions to the isolated inductive step ($L \to L + 1$) -/
 
 /-- Harmonic tail lower bound: $\sum_{j=0}^{m-1} \frac{1}{m + j + 1} \ge \log 2 - \frac{1}{m}$. -/
-@[category API, AMS 11]
 private lemma harmonic_half_tail_ge_log_two (m : ℕ) (hm : 1 ≤ m) :
     Real.log 2 - 1 / (m : ℝ) ≤ ∑ j ∈ Finset.range m, (1 : ℝ) / ((m + j + 1 : ℕ) : ℝ) := by
   have hm_pos : (0 : ℝ) < (m : ℝ) := by exact_mod_cast hm
@@ -142,7 +141,6 @@ private lemma harmonic_half_tail_ge_log_two (m : ℕ) (hm : 1 ≤ m) :
 /-- Lower bound on $\sum_{\sqrt{2X} < p \le X} \frac{1}{p}$ via $m$ geometric shells and
 `mertens_first_bounds`: for every $m \ge 1$ and every $X \ge 2$,
 $$\sum_{p \in (\sqrt{2X}, X]} \frac{1}{p} \ge \log 2 - \frac{1}{m} - \frac{15 m + 2}{\log X}.$$ -/
-@[category API, AMS 11]
 private lemma sum_inv_prime_sqrt_two_ge (m : ℕ) (hm : 1 ≤ m) :
     ∃ X₀ : ℕ, ∀ X ≥ X₀,
       Real.log 2 - 2 / (m : ℝ) ≤
@@ -238,7 +236,7 @@ private lemma sum_inv_prime_sqrt_two_ge (m : ℕ) (hm : 1 ≤ m) :
     intro j hj hj1
     dsimp only [a]
     have hne0 : j ≠ 0 := by omega
-    rw [if_neg hne0]
+    rw [ite_eq_right hne0]
     split_ifs with hm'
     · rw [hm']
       have hcoef : (((m + m : ℕ) : ℝ) / (2 * (m : ℝ))) = 1 := by
@@ -446,7 +444,6 @@ private lemma sum_inv_prime_sqrt_two_ge (m : ℕ) (hm : 1 ≤ m) :
 open scoped Classical in
 /-- **Pomerance's Upper Density Bound (2015):** the upper asymptotic density of
 $\mathcal{A} = \{ N \ge 1 : N \mid \binom{2N}{N} \}$ is at most $1 - \log 2 \approx 0.30685$. -/
-@[category research solved, AMS 11]
 theorem centralBinomDvdSet_upper_density_le (ε : ℝ) (hε : 0 < ε) :
     ∃ X₀ : ℕ, ∀ X ≥ X₀,
       (((Finset.Icc 1 X).filter (· ∈ CentralBinomDvdSet)).card : ℝ) ≤
@@ -595,7 +592,6 @@ open scoped Classical in
 half of the integers in $[1, X]$ lie in $\mathcal{A}$ (since $1 - \log 2 < 0.31 < 1/2$).
 Hence no pigeonhole or density-overlap argument can force $(E_L + L) \cap \mathcal{A} \neq \emptyset$
 from a positive-density set $E_L \subseteq \mathcal{A}$ of $L$-runs. -/
-@[category research solved, AMS 11]
 theorem centralBinomDvdSet_density_lt_half :
     ∃ X₀ : ℕ, ∀ X ≥ X₀,
       2 * ((Finset.Icc 1 X).filter (· ∈ CentralBinomDvdSet)).card < X := by
@@ -617,7 +613,6 @@ for every $L \ge 1$, the explicit set
 $$S_L = \mathbb{N} \setminus \big\{ (L + 1) k - \lfloor \sqrt{k} \rfloor : k \in \mathbb{N} \big\}$$
 has positive lower density of $L$-runs, hits every arithmetic progression $a + q \mathbb{N}$
 infinitely often (zero local congruence obstruction), yet contains zero $(L + 1)$-runs. -/
-@[category research solved, AMS 11]
 theorem exists_equidistributed_set_with_L_runs_no_L_succ_runs (L : ℕ) (hL : 1 ≤ L) :
     ∃ S : Set ℕ,
       (∀ N : ℕ, ¬ ∀ j < L + 1, N + j ∈ S) ∧
@@ -849,7 +844,6 @@ $f \in \mathbb{Q}[X]$, it is impossible that all $L + 1$ consecutive shifts $f(X
 ($0 \le j \le L$) have roots inside the $L$-element set $\{0, -1, \dots, -(L - 1)\}$.
 In particular, no non-constant polynomial substitution $M = f(N)$ can factor $L + 1$
 consecutive shifts purely into linear factors from an $L$-run $\{N, N + 1, \dots, N + L - 1\}$. -/
-@[category research solved, AMS 11]
 theorem no_poly_lift_L_to_L_succ (L : ℕ) (f : Polynomial ℚ) :
     ¬ (∀ j : Fin (L + 1), ∃ i : Fin L, Polynomial.eval (-(i.val : ℚ)) (f + Polynomial.C (j.val : ℚ)) = 0) := by
   intro hall
@@ -870,13 +864,11 @@ theorem no_poly_lift_L_to_L_succ (L : ℕ) (f : Polynomial ℚ) :
 
 /-- An affine-linear polynomial in $r$ variables over $\mathbb{Q}$, determined by its
 homogeneous linear coefficients $c : \text{Fin } r \to \mathbb{Q}$ and constant term $d : \mathbb{Q}$. -/
-@[category API, AMS 11]
 noncomputable def affineMvPoly {r : ℕ} (c : Fin r → ℚ) (d : ℚ) : MvPolynomial (Fin r) ℚ :=
   (∑ i : Fin r, MvPolynomial.C (c i) * MvPolynomial.X i) + MvPolynomial.C d
 
 /-- Helper: if a nonzero constant times a product of linear univariate polynomials over $\mathbb{Q}$
 evaluates to a nonzero constant everywhere, then every linear factor has slope $0$. -/
-@[category API, AMS 11]
 private lemma prod_linear_eq_const_slope_zero {m : ℕ} {α K : ℚ} (hα : α ≠ 0) (hK : K ≠ 0)
     (b c : Fin m → ℚ)
     (heval : ∀ t : ℚ, α * ∏ j : Fin m, (b j + t * c j) = K) :
@@ -914,7 +906,6 @@ private lemma prod_linear_eq_const_slope_zero {m : ℕ} {α K : ℚ} (hα : α �
   omega
 
 /-- Evaluation of an affine-linear polynomial at a point $x \in \mathbb{Q}^r$. -/
-@[category API, AMS 11]
 private lemma eval_affineMvPoly {r : ℕ} (c : Fin r → ℚ) (d : ℚ) (x : Fin r → ℚ) :
     MvPolynomial.eval x (affineMvPoly c d) = (∑ i : Fin r, c i * x i) + d := by
   simp [affineMvPoly, map_add, map_sum, map_mul, MvPolynomial.eval_C, MvPolynomial.eval_X]
@@ -925,7 +916,6 @@ affine-linear factors at even **two** distinct constant shifts $f + c_1$ and $f 
 ($c_1 \neq c_2$), then every linear factor has its homogeneous linear part proportional to a
 single linear functional $\ell$, so $f(\mathbf{x}) = P(\ell(\mathbf{x}))$ is genuinely
 univariate along a single linear form. -/
-@[category research solved, AMS 11]
 theorem multivariate_two_linear_splits_is_univariate {r : ℕ} (f : MvPolynomial (Fin r) ℚ)
     (c₁ c₂ : ℚ) (hc : c₁ ≠ c₂)
     (α β : ℚ) (hα : α ≠ 0)
@@ -1046,7 +1036,6 @@ theorem multivariate_two_linear_splits_is_univariate {r : ℕ} (f : MvPolynomial
 /-- **Sharp obstruction to multivariate degree-2 splitting:** no non-constant degree-2 polynomial
 $f \in \mathbb{Q}[X_1, \dots, X_r]$ in ANY number of variables $r \ge 1$ can split into two
 affine-linear factors over $\mathbb{Q}$ at four consecutive shifts $j = 0, 1, 2, 3$. -/
-@[category research solved, AMS 11]
 theorem no_four_consecutive_split_multivariate_quadratics {r : ℕ} (f : MvPolynomial (Fin r) ℚ)
     (hquad : ∃ (x₀ v : Fin r → ℚ),
       MvPolynomial.eval (fun i => x₀ i + 2 * v i) f -
@@ -1190,7 +1179,6 @@ polynomial $N(X, Y) = A(X) Y^2 + B(X) Y + C(X)$ satisfies:
 2. Even if one shift $j_0 \in \text{Fin } 4$ factors in $X$ as $A(X) (Y^2 + b Y + c)$
    (so $B = b A$ and $C + j_0 = c A$), the other three shifts $j \neq j_0$ cannot all split
    linearly in $Y$ over $\mathbb{Q}[X]$. -/
-@[category research solved, AMS 11]
 theorem no_four_consecutive_mixed_split_quadratic_in_y (A B C : Polynomial ℚ) (hA : 1 ≤ A.natDegree) :
     (¬ ∀ j : Fin 4, ∃ S : Polynomial ℚ,
         B ^ 2 - Polynomial.C 4 * A * (C + Polynomial.C (j.val : ℚ)) = S ^ 2) ∧
@@ -1464,7 +1452,6 @@ theorem no_four_consecutive_mixed_split_quadratic_in_y (A B C : Polynomial ℚ) 
 
 /-- Any balanced semiprime $p q$ with primes $p, q$ satisfying $3 p < 2 q < 4 p$
 (i.e. $\frac{3}{2} p < q < 2 p$) automatically belongs to $\mathcal{A}$. -/
-@[category research solved, AMS 11]
 theorem mem_centralBinomDvdSet_of_balanced_semiprime {p q : ℕ}
     (hp : p.Prime) (hq : q.Prime) (hlo : 3 * p < 2 * q) (hhi : q < 2 * p) :
     p * q ∈ CentralBinomDvdSet := by
@@ -1488,7 +1475,6 @@ theorem mem_centralBinomDvdSet_of_balanced_semiprime {p q : ℕ}
       · nlinarith [hq.pos]
 
 /-- No even integer can be a balanced semiprime $p q$ with $3 p < 2 q < 4 p$. -/
-@[category research solved, AMS 11]
 theorem no_even_balanced_semiprime {p q : ℕ}
     (hp : p.Prime) (hq : q.Prime) (hlo : 3 * p < 2 * q) (hhi : q < 2 * p) :
     ¬ (2 ∣ p * q) := by
@@ -1503,7 +1489,6 @@ theorem no_even_balanced_semiprime {p q : ℕ}
 /-- No two consecutive natural numbers can both be balanced semiprimes $p q$ ($3 p < 2 q < 4 p$).
 In particular, any conditional reduction assuming runs of $\ge 2$ consecutive balanced semiprimes
 is vacuous. -/
-@[category research solved, AMS 11]
 theorem no_two_consecutive_balanced_semiprimes (N : ℕ) :
     ¬ (∀ j < 2, ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 3 * p < 2 * q ∧ q < 2 * p ∧ N + j = p * q) := by
   intro h
@@ -1517,7 +1502,6 @@ theorem no_two_consecutive_balanced_semiprimes (N : ℕ) :
 
 /-- Even without any balance condition, no four consecutive natural numbers can all be
 semiprimes $p q$ ($p, q$ prime). -/
-@[category research solved, AMS 11]
 theorem no_four_consecutive_semiprimes (N : ℕ) :
     ¬ (∀ j < 4, ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ N + j = p * q) := by
   intro h
@@ -1573,7 +1557,6 @@ theorem no_four_consecutive_semiprimes (N : ℕ) :
 /-- **Schinzel's Hypothesis H:** every finite list of irreducible polynomials $P_i \in \mathbb{Z}[X]$
 with positive leading coefficients and no fixed prime divisor simultaneously attains prime values
 at infinitely many $z \in \mathbb{N}$. -/
-@[category API, AMS 11]
 def SchinzelHypothesisH : Prop :=
   ∀ (fs : List (Polynomial ℤ)),
     (∀ P ∈ fs, Irreducible P ∧ 0 < P.leadingCoeff) →
@@ -1582,7 +1565,6 @@ def SchinzelHypothesisH : Prop :=
 
 /-- Helper: a nonzero polynomial $f \in \mathbb{Z}[X]$ with leading coefficient $c > 0$
 eventually satisfies $f(z) > 0$, and dominates any lower-degree polynomial. -/
-@[category API, AMS 11]
 private lemma eval_int_pos_eventually (f : Polynomial ℤ) (hpos : 0 < f.leadingCoeff) :
     ∃ Z₀ : ℕ, ∀ z ≥ Z₀, 0 < f.eval (z : ℤ) := by
   have hf_ne : f ≠ 0 := by intro h0; rw [h0] at hpos; simp at hpos
@@ -1634,7 +1616,6 @@ $\mathrm{LC}(R) < 0$, and $\deg R < j \cdot \deg P$, then for all sufficiently l
 the values $N(z), P(z) > 0$ satisfy the safe-band inequality
 $$(2 a + 1) P(z)^j \le 2 N(z) < 2 (a + 1) P(z)^j$$
 for $a = A(z) - 1 \ge 0$. -/
-@[category research solved, AMS 11]
 theorem poly_neg_lc_base_carry_eventually (N P A R : Polynomial ℤ) (j : ℕ)
     (_hj : 1 ≤ j) (hP : 0 < P.leadingCoeff) (hA : 0 < A.leadingCoeff) (hR : R.leadingCoeff < 0)
     (hdeg : R.natDegree < j * P.natDegree)
@@ -1690,7 +1671,6 @@ theorem poly_neg_lc_base_carry_eventually (N P A R : Polynomial ℤ) (j : ℕ)
 /-- A polynomial $N \in \mathbb{Z}[X]$ is a *carry-passing polynomial* if it factors as a product
 of pairwise distinct irreducible polynomials $P_i \in \mathbb{Z}[X]$ with positive leading
 coefficients, each satisfying the negative-LC base-$P_i$ remainder condition. -/
-@[category API, AMS 11]
 def IsCarryPassingPoly (N : Polynomial ℤ) (factors : List (Polynomial ℤ)) : Prop :=
   factors.Nodup ∧
   N = factors.prod ∧
@@ -1703,7 +1683,6 @@ def IsCarryPassingPoly (N : Polynomial ℤ) (factors : List (Polynomial ℤ)) : 
 /-- Under `SchinzelHypothesisH`, any admissible carry-passing polynomial $N(z)$ attains values
 in $\mathcal{A}$ for infinitely many $z \in \mathbb{N}$ (provided its factors have distinct
 evaluations for large $z$, e.g. pairwise coprime / distinct monic or distinct degrees). -/
-@[category research solved, AMS 11]
 theorem mem_centralBinomDvdSet_eventually_of_carryPassing
     (N : Polynomial ℤ) (factors : List (Polynomial ℤ))
     (hcarry : IsCarryPassingPoly N factors) :
@@ -1868,7 +1847,6 @@ theorem mem_centralBinomDvdSet_eventually_of_carryPassing
 and for every length $L \ge 1$ there exists a polynomial $N(z) \in \mathbb{Z}[z]$ with an
 admissible family of carry-passing factorizations of $N(z) + j$ ($0 \le j < L$), then
 Erdős Problem #389 holds with infinitely many valid $k$ for every $n \ge 1$. -/
-@[category research solved, AMS 11]
 theorem erdos_389_of_schinzel_H_carry_families
     (hH : SchinzelHypothesisH)
     (hfam : ∀ L : ℕ, ∃ (N : Polynomial ℤ) (facs : Fin L → List (Polynomial ℤ)),
@@ -1965,8 +1943,8 @@ theorem erdos_389_of_schinzel_H_carry_families
           have hN_eq : N = -1 := eq_neg_of_add_eq_zero_left h0'
           rw [hN_eq] at hN_lc; norm_num at hN_lc
         have hdeg1 : 1 ≤ (N + 1).natDegree := le_trans hPdeg (Polynomial.natDegree_le_of_dvd hP_dvd hN1_ne)
-        have hdeg_le : (N + 1).natDegree ≤ max N.natDegree 0 := by
-          simpa using Polynomial.natDegree_add_le N (1 : Polynomial ℤ)
+        have hdeg_le : (N + 1).natDegree ≤ max N.natDegree 0 :=
+          (Polynomial.natDegree_add_le N (1 : Polynomial ℤ)).trans_eq (by simp)
         omega
     · right; omega
   rcases hN_deg with hdeg1 | hL1
@@ -2002,7 +1980,6 @@ theorem erdos_389_of_schinzel_H_carry_families
 /- ### Executable kernel verifier for `g = 165` cyclotomic carries (no `native_decide`) -/
 
 /-- Trim trailing zeros from a lowest-degree-first coefficient list. -/
-@[category API, AMS 11]
 private def listPolyTrim : List ℤ → List ℤ
   | [] => []
   | a :: l =>
@@ -2010,12 +1987,10 @@ private def listPolyTrim : List ℤ → List ℤ
     if l'.isEmpty && a == 0 then [] else a :: l'
 
 /-- Convert a lowest-degree-first `List ℤ` to `Polynomial ℤ`. -/
-@[category API, AMS 11]
 private noncomputable def listToPoly : List ℤ → Polynomial ℤ
   | [] => 0
   | a :: l => Polynomial.C a + Polynomial.X * listToPoly l
 
-@[category API, AMS 11]
 private lemma listToPoly_trim (l : List ℤ) : listToPoly (listPolyTrim l) = listToPoly l := by
   induction l with
   | nil => rfl
@@ -2029,13 +2004,11 @@ private lemma listToPoly_trim (l : List ℤ) : listToPoly (listPolyTrim l) = lis
     · simp only [listToPoly, ih]
 
 /-- Polynomial addition on `List ℤ`. -/
-@[category API, AMS 11]
 private def listPolyAdd : List ℤ → List ℤ → List ℤ
   | [], b => b
   | a, [] => a
   | a :: as, b :: bs => (a + b) :: listPolyAdd as bs
 
-@[category API, AMS 11]
 private lemma listToPoly_add (a b : List ℤ) :
     listToPoly (listPolyAdd a b) = listToPoly a + listToPoly b := by
   induction a generalizing b with
@@ -2048,12 +2021,10 @@ private lemma listToPoly_add (a b : List ℤ) :
       ring
 
 /-- Polynomial scalar multiplication on `List ℤ`. -/
-@[category API, AMS 11]
 private def listPolyScale (c : ℤ) : List ℤ → List ℤ
   | [] => []
   | a :: as => (c * a) :: listPolyScale c as
 
-@[category API, AMS 11]
 private lemma listToPoly_scale (c : ℤ) (a : List ℤ) :
     listToPoly (listPolyScale c a) = Polynomial.C c * listToPoly a := by
   induction a with
@@ -2063,12 +2034,10 @@ private lemma listToPoly_scale (c : ℤ) (a : List ℤ) :
     ring
 
 /-- Polynomial multiplication on `List ℤ`. -/
-@[category API, AMS 11]
 private def listPolyMul : List ℤ → List ℤ → List ℤ
   | [], _ => []
   | a :: as, b => listPolyAdd (listPolyScale a b) (0 :: listPolyMul as b)
 
-@[category API, AMS 11]
 private lemma listToPoly_mul (a b : List ℤ) :
     listToPoly (listPolyMul a b) = listToPoly a * listToPoly b := by
   induction a with
@@ -2078,12 +2047,10 @@ private lemma listToPoly_mul (a b : List ℤ) :
     ring
 
 /-- Polynomial power on `List ℤ`. -/
-@[category API, AMS 11]
 private def listPolyPow (a : List ℤ) : ℕ → List ℤ
   | 0 => [1]
   | n + 1 => listPolyTrim (listPolyMul a (listPolyPow a n))
 
-@[category API, AMS 11]
 private lemma listToPoly_pow (a : List ℤ) (n : ℕ) :
     listToPoly (listPolyPow a n) = (listToPoly a) ^ n := by
   induction n with
@@ -2092,13 +2059,11 @@ private lemma listToPoly_pow (a : List ℤ) (n : ℕ) :
     simp only [listPolyPow, listToPoly_trim, listToPoly_mul, ih, pow_succ']
 
 /-- `X ^ n + c` as a `List ℤ`. -/
-@[category API, AMS 11]
 private def listXpowAdd (n : ℕ) (c : ℤ) : List ℤ :=
   match n with
   | 0 => [c + 1]
   | m + 1 => c :: List.replicate m 0 ++ [1]
 
-@[category API, AMS 11]
 private lemma listToPoly_replicate_zero_append (m : ℕ) :
     listToPoly (List.replicate m 0 ++ [1]) = Polynomial.X ^ m := by
   induction m with
@@ -2106,7 +2071,6 @@ private lemma listToPoly_replicate_zero_append (m : ℕ) :
   | succ m ih =>
     simp only [List.replicate_succ, List.cons_append, listToPoly, map_zero, zero_add, ih, pow_succ']
 
-@[category API, AMS 11]
 private lemma listToPoly_XpowAdd (n : ℕ) (c : ℤ) :
     listToPoly (listXpowAdd n c) = Polynomial.X ^ n + Polynomial.C c := by
   cases n with
@@ -2117,13 +2081,11 @@ private lemma listToPoly_XpowAdd (n : ℕ) (c : ℤ) :
 
 /-- Polynomial division by a monic polynomial (highest-degree-first helper).
 Divides reversed list `aRev` by reversed monic `bRev` (head = 1), returning `(qRev, rRev)`. -/
-@[category API, AMS 11]
 private def revSubScaled : List ℤ → List ℤ → ℤ → List ℤ
   | [], _, _ => []
   | a, [], _ => a
   | x :: xs, y :: ys, c => (x - c * y) :: revSubScaled xs ys c
 
-@[category API, AMS 11]
 private def revDivModStep : ℕ → List ℤ → List ℤ → List ℤ → (List ℤ × List ℤ)
   | 0, aRev, _, qAcc => (qAcc, aRev)
   | steps + 1, aRev, bRev, qAcc =>
@@ -2134,7 +2096,6 @@ private def revDivModStep : ℕ → List ℤ → List ℤ → List ℤ → (List
       revDivModStep steps rem bRev (c :: qAcc)
 
 /-- Monic polynomial division on lowest-degree-first `List ℤ`. -/
-@[category API, AMS 11]
 private def listPolyDivModMonic (a b : List ℤ) : List ℤ × List ℤ :=
   let a' := listPolyTrim a
   let b' := listPolyTrim b
@@ -2146,7 +2107,6 @@ private def listPolyDivModMonic (a b : List ℤ) : List ℤ × List ℤ :=
     (listPolyTrim q, listPolyTrim rRev.reverse)
 
 /-- Degree and leading coefficient bounds directly from a trimmed `List ℤ`. -/
-@[category API, AMS 11]
 private lemma listToPoly_natDegree_and_lc (l : List ℤ) (hne : l ≠ [])
     (hlast : l.getLast hne ≠ 0) :
     (listToPoly l).natDegree = l.length - 1 ∧ (listToPoly l).leadingCoeff = l.getLast hne := by
@@ -2183,7 +2143,6 @@ private lemma listToPoly_natDegree_and_lc (l : List ℤ) (hne : l ≠ [])
 /-- Verified witness check for `N = A * P^j + R` on `List ℤ`: checks algebraic identity
 `listPolyTrim (A * P^j + R) == listPolyTrim N`, `0 < LC(A)`, `LC(R) < 0`, and
 `R.length - 1 < j * (P.length - 1)`. -/
-@[category API, AMS 11]
 private def checkCarryPoly (N P : List ℤ) (j : ℕ) : Bool :=
   let P' := listPolyTrim P
   let Pj := listPolyPow P' j
@@ -2199,7 +2158,6 @@ private def checkCarryPoly (N P : List ℤ) (j : ℕ) : Bool :=
 
 /-- Soundness of `checkCarryPoly`: if `checkCarryPoly N P j = true`, then `listToPoly N` and
 `listToPoly P` satisfy the exact negative-LC remainder hypothesis of `poly_neg_lc_base_carry_eventually`. -/
-@[category API, AMS 11]
 private lemma sound_checkCarryPoly (N P : List ℤ) (j : ℕ) (h : checkCarryPoly N P j = true) :
     0 < (listToPoly P).leadingCoeff ∧
     ∃ A R : Polynomial ℤ,
@@ -2245,7 +2203,6 @@ private lemma sound_checkCarryPoly (N P : List ℤ) (j : ℕ) (h : checkCarryPol
         exact hpoly.symm
 
 /-- Bottom-up memoized list of `(d, Φ_d)` for all divisors `d ∣ n` in ascending order. -/
-@[category API, AMS 11]
 private def cyclotomicTable (n : ℕ) : List (ℕ × List ℤ) :=
   let divs := (List.range (n + 1)).filter (fun d => d != 0 && n % d == 0)
   divs.foldl (fun acc d =>
@@ -2255,7 +2212,6 @@ private def cyclotomicTable (n : ℕ) : List (ℕ × List ℤ) :=
 
 /-- Verified check that every entry `(d, L)` in `tbl` satisfies `∏_{k ∣ d} L_k = X^d - 1`
 (by verifying `listPolyProd` on the divisor entries of `tbl`), proving `listToPoly L = cyclotomic d ℤ`. -/
-@[category API, AMS 11]
 private def checkCyclotomicTable (tbl : List (ℕ × List ℤ)) : Bool :=
   tbl.all fun entry =>
     let d := entry.1
@@ -2264,7 +2220,6 @@ private def checkCyclotomicTable (tbl : List (ℕ × List ℤ)) : Bool :=
     decide (0 < d) && (listPolyTrim prod == listPolyTrim (listXpowAdd d (-1)))
 
 /-- Helper lemma: product of `listToPoly` over the `foldl` product. -/
-@[category API, AMS 11]
 private lemma listToPoly_foldl_mul (l : List (ℕ × List ℤ)) (init : List ℤ) :
     listToPoly (l.foldl (fun acc e => listPolyTrim (listPolyMul acc e.2)) init) =
       listToPoly init * (l.map (fun e => listToPoly e.2)).prod := by
@@ -2277,7 +2232,6 @@ private lemma listToPoly_foldl_mul (l : List (ℕ × List ℤ)) (init : List ℤ
 /-- Soundness of `checkCyclotomicTable`: if `tbl` is strictly sorted by `.1`, contains every
 divisor of each of its entries, and passes `checkCyclotomicTable`, then every `(d, L) ∈ tbl`
 satisfies `listToPoly L = Polynomial.cyclotomic d ℤ`. -/
-@[category API, AMS 11]
 private lemma sound_checkCyclotomicTable (n : ℕ) (hn : 0 < n)
     (tbl : List (ℕ × List ℤ))
     (hkeys : tbl.map Prod.fst = (List.range (n + 1)).filter (fun d => d != 0 && n % d == 0))
@@ -2403,7 +2357,6 @@ private lemma sound_checkCyclotomicTable (n : ℕ) (hn : 0 < n)
   exact hmain e.1 e he rfl
 
 /-- Check all 8 divisors of `g = 165` for `X^165 + 1` in the Lean kernel (no `native_decide`!). -/
-@[category API, AMS 11]
 private def check165AllDivisors : Bool :=
   let tbl := cyclotomicTable 330
   let N165 := listXpowAdd 165 1
@@ -2418,7 +2371,6 @@ private def check165AllDivisors : Bool :=
 /-- **Machine-checked refutation of the `cyclotomic_carry.gp` local obstruction:** every single
 one of the 8 cyclotomic factors $\Phi_{2e}(X)$ ($e \mid 165$) of $X^{165} + 1$ satisfies the
 negative-LC polynomial carry condition, so $X^{165} + 1$ is a carry-passing polynomial. -/
-@[category research solved, AMS 11]
 theorem cyclotomic_165_all_divisors_carry :
     IsCarryPassingPoly (Polynomial.X ^ 165 + 1)
       ([1, 3, 5, 11, 15, 33, 55, 165].map (fun e => Polynomial.cyclotomic (2 * e) ℤ)) := by
@@ -2485,7 +2437,6 @@ theorem cyclotomic_165_all_divisors_carry :
 
 /-- **Corollary under Schinzel's Hypothesis H:** $z^{165} + 1 \in \mathcal{A}$ for infinitely many
 $z \in \mathbb{N}$ (showing that $z^g \pm 1$ is NOT locally obstructed under Hypothesis H). -/
-@[category research solved, AMS 11]
 theorem schinzel_H_implies_165_centralBinomDvd (hH : SchinzelHypothesisH) :
     ∀ Z₀ : ℕ, ∃ z ≥ Z₀, z ^ 165 + 1 ∈ CentralBinomDvdSet := by
   let facs := [1, 3, 5, 11, 15, 33, 55, 165].map (fun e => Polynomial.cyclotomic (2 * e) ℤ)

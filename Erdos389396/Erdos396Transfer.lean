@@ -46,7 +46,6 @@ namespace Erdos396.Transfer
 
 /-- **A block of `E` digits `r - 1` gives `E` carries.** If
 `n mod r^{2E} = r^{2E} - r^E + c` with `c < r^E`, then `E ≤ v_r(C(2n, n))`. -/
-@[category API, AMS 11]
 theorem le_padicValNat_centralBinom_of_block {r n c E : ℕ} (hr : r.Prime) (hc : c < r ^ E)
     (hn : n % r ^ (2 * E) = r ^ (2 * E) - r ^ E + c) : E ≤ padicValNat r n.centralBinom := by
   have := Fact.mk hr
@@ -101,7 +100,6 @@ theorem le_padicValNat_centralBinom_of_block {r n c E : ℕ} (hr : r.Prime) (hc 
   omega
 
 /-- If `x ≡ y (mod r^E)`, `x ≠ 0`, `y ≠ 0` and `v_r(x) < E`, then `v_r(y) = v_r(x)`. -/
-@[category API, AMS 11]
 theorem padicValNat_eq_of_modEq {r x y E : ℕ} (hr : r.Prime) (hxy : x ≡ y [MOD r ^ E])
     (hx : x ≠ 0) (hy : y ≠ 0) (hv : padicValNat r x < E) : padicValNat r y = padicValNat r x := by
   have := Fact.mk hr
@@ -116,7 +114,6 @@ theorem padicValNat_eq_of_modEq {r x y E : ℕ} (hr : r.Prime) (hxy : x ≡ y [M
   omega
 
 /-- Descending factorials respect congruences above `k`. -/
-@[category API, AMS 11]
 theorem descFactorial_modEq {n c m : ℕ} (k : ℕ) (hnc : n ≡ c [MOD m]) (hn : k ≤ n) (hc : k ≤ c) :
     n.descFactorial (k + 1) ≡ c.descFactorial (k + 1) [MOD m] := by
   induction k with
@@ -131,7 +128,6 @@ theorem descFactorial_modEq {n c m : ℕ} (k : ℕ) (hnc : n ≡ c [MOD m]) (hn 
 /-- **The small-prime condition from a block.** Let `n mod r^{2E} = r^{2E} - r^E + c` with
 `k < c < E`. Then `v_r(n (n - 1) ⋯ (n - k)) ≤ v_r(C(2n, n))`. In the Gemini construction
 `c ≤ 2L + 1` and `E = 2L + 4`, for every prime `r ∣ M₀`. -/
-@[category API, AMS 11]
 theorem padicValNat_descFactorial_le_of_block {r n c E k : ℕ} (hr : r.Prime) (hkc : k < c)
     (hcE : c < E) (hn : n % r ^ (2 * E) = r ^ (2 * E) - r ^ E + c) :
     padicValNat r (n.descFactorial (k + 1)) ≤ padicValNat r n.centralBinom := by
@@ -175,7 +171,6 @@ theorem padicValNat_descFactorial_le_of_block {r n c E k : ℕ} (hr : r.Prime) (
 
 /-- Descending factorials with matching valuations: if `v_r(n - i) = v_r(c - i)` for every
 `i ≤ k`, with `k < n` and `k < c`, then `v_r(n (n - 1) ⋯ (n - k)) = v_r(c (c - 1) ⋯ (c - k))`. -/
-@[category API, AMS 11]
 theorem padicValNat_descFactorial_eq {r n c : ℕ} (hr : r.Prime) (k : ℕ) (hn : k < n) (hc : k < c)
     (h : ∀ i ≤ k, padicValNat r (n - i) = padicValNat r (c - i)) :
     padicValNat r (n.descFactorial (k + 1)) = padicValNat r (c.descFactorial (k + 1)) := by
@@ -189,7 +184,6 @@ theorem padicValNat_descFactorial_eq {r n c : ℕ} (hr : r.Prime) (k : ℕ) (hn 
       h (k + 1) le_rfl, ih (by omega) (by omega) fun i hi => h i (by omega)]
 
 /-- `v_r(c (c - 1) ⋯ (c - k)) ≤ c` for `k < c`. -/
-@[category API, AMS 11]
 theorem padicValNat_descFactorial_le_self {r c k : ℕ} (hr : r.Prime) (hkc : k < c) :
     padicValNat r (c.descFactorial (k + 1)) ≤ c := by
   have := Fact.mk hr
@@ -208,7 +202,6 @@ theorem padicValNat_descFactorial_le_self {r c k : ℕ} (hr : r.Prime) (hkc : k 
 Let `n = N_{L-1}` be the top of a run with `v_r(n - i) = v_r(c - i)` for `i ≤ k`, where
 `c = 2L + β`, and let `E ≤ v_r(C(2n, n))` with `k < c ≤ E`. Then
 `v_r(n (n - 1) ⋯ (n - k)) ≤ v_r(C(2n, n))`. -/
-@[category API, AMS 11]
 theorem padicValNat_descFactorial_le_of_valuations {r n c E k : ℕ} (hr : r.Prime) (hkn : k < n)
     (hkc : k < c) (hcE : c ≤ E) (hE : E ≤ padicValNat r n.centralBinom)
     (h : ∀ i ≤ k, padicValNat r (n - i) = padicValNat r (c - i)) :
@@ -218,7 +211,6 @@ theorem padicValNat_descFactorial_le_of_valuations {r n c E k : ℕ} (hr : r.Pri
 
 /-- Each factor of a descending factorial has at most its valuation: for `i ≤ k < n`,
 `v_p(n - i) ≤ v_p(n (n - 1) ⋯ (n - k))`. -/
-@[category API, AMS 11]
 theorem padicValNat_sub_le_descFactorial {p n k i : ℕ} (hp : p.Prime) (hi : i ≤ k)
     (hn : k + 1 ≤ n) : padicValNat p (n - i) ≤ padicValNat p (n.descFactorial (k + 1)) := by
   have := Fact.mk hp
@@ -231,7 +223,6 @@ theorem padicValNat_sub_le_descFactorial {p n k i : ℕ} (hp : p.Prime) (hi : i 
 /-- **Assembly for Problem 396.** Let `k + 1 ≤ n`. Suppose that every prime `p ≤ k + 1`
 satisfies `v_p(n (n - 1) ⋯ (n - k)) ≤ v_p(C(2n, n))`, and that every prime `p > k + 1` satisfies
 `v_p(n - i) ≤ v_p(C(2n, n))` for each `i ≤ k`. Then `n (n - 1) ⋯ (n - k) ∣ C(2n, n)`. -/
-@[category API, AMS 11]
 theorem descFactorial_dvd_centralBinom {n k : ℕ} (hn : k + 1 ≤ n)
     (hsmall : ∀ p, p.Prime → p ≤ k + 1 →
       padicValNat p (n.descFactorial (k + 1)) ≤ padicValNat p n.centralBinom)

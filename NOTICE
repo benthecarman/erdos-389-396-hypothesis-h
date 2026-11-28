@@ -1,6 +1,10 @@
-Files in Erdos389396/ are part of a formalization written against the statements in
+Files in Erdos389396/ and the vendored statement files under FormalConjectures/
+are part of a formalization written against the statements in
 https://github.com/google-deepmind/formal-conjectures (Copyright The Formal Conjectures
-Authors, Apache License 2.0), and keep that project's license header. This repository
-depends on formal-conjectures as a Lake package pinned at commit
-f606af160664c5a10952e9a957b100a1cd45bbeb; none of its files are modified or copied here.
-The problem statements (Erdos389.erdos_389, Erdos396.erdos_396) come from that package.
+Authors, Apache License 2.0), and keep that project's license header.
+
+Palomar requires Lean 4.35 or later, while the official formal-conjectures package is
+still on Lean 4.33.1. This repository therefore vendors only the two problem-statement
+files (FormalConjectures/ErdosProblems/389.lean and 396.lean) and a minimal
+FormalConjecturesUtil stub, rather than depending on formal-conjectures as a Lake
+package. The statements themselves are unchanged in mathematical content.

@@ -70,7 +70,6 @@ namespace Erdos389Proofs
 
 /-- Pigeonhole congruence lemma: among any `D ≥ 1` consecutive integers starting at `a`,
 there is an element `M` satisfying `D ∣ M + 1`. -/
-@[category API, AMS 11]
 private lemma exists_dvd_succ_in_block {D : ℕ} (hD : 1 ≤ D) (a : ℕ) :
     ∃ r < D, D ∣ (a + r) + 1 := by
   set rem := (a + 1) % D
@@ -88,7 +87,6 @@ private lemma exists_dvd_succ_in_block {D : ℕ} (hD : 1 ≤ D) (a : ℕ) :
 /-- **Congruence-free general reduction for $\mathcal{A}_m$:** if for every $m \ge 2$ and every
 $L \ge 1$ there exists a run of $L$ consecutive elements in `CentralBinomDvdAbove m`, then
 `Erdos389.erdos_389` holds for all $n \ge 1$. -/
-@[category research solved, AMS 11]
 theorem erdos_389_of_arbitrarily_long_runs_in_A_above
     (h : ∀ m ≥ 2, ∀ L : ℕ, ∃ N ≥ 1, ∀ j < L, N + j ∈ CentralBinomDvdAbove m) :
     ∀ n ≥ 1, ∃ k ≥ 1,
@@ -121,7 +119,6 @@ theorem erdos_389_of_arbitrarily_long_runs_in_A_above
 /-- **Congruence-free general reduction for $\mathcal{A}$:** if the Pomerance–Ford–Konyagin set
 `CentralBinomDvdSet` contains a run of $L$ consecutive integers for every $L$ (with **no**
 congruence condition), then the official `Erdos389.erdos_389` holds for every $n \ge 1$. -/
-@[category research solved, AMS 11]
 theorem erdos_389_of_arbitrarily_long_runs_in_A
     (h : ∀ L : ℕ, ∃ N ≥ 1, ∀ j < L, N + j ∈ CentralBinomDvdSet) :
     ∀ n ≥ 1, ∃ k ≥ 1,
@@ -134,7 +131,6 @@ theorem erdos_389_of_arbitrarily_long_runs_in_A
 /-- **Congruence-free infinitude reduction for $\mathcal{A}$:** if `CentralBinomDvdSet` contains
 infinitely many consecutive $L$-runs for every $L$, then Erdős Problem #389 has infinitely many
 solutions $k \ge 1$ for every $n \ge 1$. -/
-@[category research solved, AMS 11]
 theorem erdos_389_infinitely_many_of_infinitely_many_runs_in_A
     (h : ∀ L : ℕ, ∀ N₀ : ℕ, ∃ N ≥ N₀, ∀ j < L, N + j ∈ CentralBinomDvdSet) :
     ∀ n ≥ 1, ∀ k₀ : ℕ, ∃ k ≥ max k₀ 1,
@@ -169,7 +165,6 @@ theorem erdos_389_infinitely_many_of_infinitely_many_runs_in_A
 `infinitely_many_consecutive_triple_centralBinomDvd` ($L = 3$), any inductive step lifting
 infinitely many $L$-runs in $\mathcal{A}$ to $(L + 1)$-runs ($L \ge 3$) implies infinitely many
 solutions to `Erdos389.erdos_389` for every $n \ge 1$. -/
-@[category research solved, AMS 11]
 theorem erdos_389_of_inductive_run_step
     (hstep : ∀ L ≥ 3,
       (∀ N₀ : ℕ, ∃ N ≥ N₀, ∀ j < L, N + j ∈ CentralBinomDvdSet) →
@@ -196,7 +191,6 @@ theorem erdos_389_of_inductive_run_step
 
 /-- Unified unconditional infinitude theorem directly against the exact `389.lean` predicate
 for all $1 \le n \le 7$. -/
-@[category research solved, AMS 11]
 theorem erdos_389_one_through_seven_infinitely_many :
     ∀ n : ℕ, 1 ≤ n → n ≤ 7 → ∀ k₀ : ℕ, ∃ k ≥ max k₀ 1,
       ∏ i ∈ Finset.range k, (n + i) ∣ ∏ i ∈ Finset.range k, (n + k + i) := by
@@ -214,7 +208,6 @@ theorem erdos_389_one_through_seven_infinitely_many :
 
 /-- Every element $N \in \mathcal{A}$ is $\sqrt{2N}$-smooth: if $p$ is prime and $p \mid N$,
 then $p^2 \le 2N$. -/
-@[category API, AMS 11]
 theorem centralBinomDvdSet_prime_sq_le {N p : ℕ} (hN : N ∈ CentralBinomDvdSet)
     (hp : p.Prime) (hpN : p ∣ N) : p ^ 2 ≤ 2 * N := by
   have hN1 : 1 ≤ N := hN.1
@@ -260,7 +253,6 @@ theorem centralBinomDvdSet_prime_sq_le {N p : ℕ} (hN : N ∈ CentralBinomDvdSe
 
 /-- Exact equivalence between the official `Erdos389.erdos_389` statement and the existence of
 small-prime-compatible consecutive runs in `CentralBinomDvdAbove m` for every $m \ge 2$. -/
-@[category research solved, AMS 11]
 theorem erdos_389_iff_forall_m_goodRun :
     (∀ n ≥ 1, ∃ k ≥ 1, ∏ i ∈ Finset.range k, (n + i) ∣ ∏ i ∈ Finset.range k, (n + k + i)) ↔
       ∀ m ≥ 2, ∃ M > m,
@@ -297,7 +289,6 @@ theorem erdos_389_iff_forall_m_goodRun :
 (regardless of construction or family of $k$) necessarily produces, for every $L \ge 1$, a run of
 $L$ consecutive integers $N, N + 1, \dots, N + L - 1$ whose prime divisors $> 2L$ all satisfy
 $p^2 \le 2(N + L)$. Thus no non-consecutive pattern can bypass consecutive smooth runs. -/
-@[category research solved, AMS 11]
 theorem erdos_389_implies_consecutive_sqrt_smooth_runs
     (h : ∀ n ≥ 1, ∃ k ≥ 1, ∏ i ∈ Finset.range k, (n + i) ∣ ∏ i ∈ Finset.range k, (n + k + i)) :
     ∀ L ≥ 1, ∃ N ≥ 1, ∀ j < L, ∀ p : ℕ, p.Prime → 2 * L < p → p ∣ N + j →
@@ -322,7 +313,6 @@ theorem erdos_389_implies_consecutive_sqrt_smooth_runs
 
 /-- Factoring `x * y = u * v` for coprime positive integers produces four pairwise coprime
 positive integers `g₁, g₂, g₃, g₄` with `x = g₁*g₂`, `y = g₃*g₄`, `u = g₁*g₃`, `v = g₂*g₄`. -/
-@[category API, AMS 11]
 private lemma nat_mul_eq_mul_coprime {x y u v : ℕ}
     (hx : 0 < x) (hy : 0 < y) (hu : 0 < u) (_hv : 0 < v)
     (hxy : Nat.Coprime x y) (huv : Nat.Coprime u v) (heq : x * y = u * v) :
@@ -387,7 +377,6 @@ private lemma nat_mul_eq_mul_coprime {x y u v : ℕ}
     hx_eq, hy_eq, hu_eq, hv_eq, hcop12, hcop13, hcop14, hcop23, hcop24, hcop34⟩
 
 /-- Helper: if `Nat.Coprime a b` and `b < a`, then `Nat.Coprime (a^2 - b^2) (a * b)`. -/
-@[category API, AMS 11]
 private lemma coprime_sq_sub_mul {a b : ℕ} (hcop : Nat.Coprime a b) (hba : b < a) :
     Nat.Coprime (a ^ 2 - b ^ 2) (a * b) := by
   have hba2 : b ^ 2 ≤ a ^ 2 := Nat.pow_le_pow_left hba.le 2
@@ -421,7 +410,6 @@ private lemma coprime_sq_sub_mul {a b : ℕ} (hcop : Nat.Coprime a b) (hba : b <
 /-- Descent step from Euler's intermediate system `p^2 - q^2 = 2 * r * s`, `r^2 - s^2 = p * q`
 (with `p, q` odd, `r + s` odd, pairwise coprime, `q < p`, `s < r`) to a strictly smaller
 4-term arithmetic progression of squares `(A^2, B^2, C^2, D^2)` with `max A D ≤ r + s`. -/
-@[category API, AMS 11]
 private lemma descent_from_euler_system {p q r s : ℕ}
     (hq : 0 < q) (hqp : q < p) (hs : 0 < s) (hsr : s < r)
     (hp_odd : p % 2 = 1) (hq_odd : q % 2 = 1) (hrs_odd : (r + s) % 2 = 1)
@@ -582,7 +570,6 @@ private lemma descent_from_euler_system {p q r s : ℕ}
 /-- Descent step from an ordered odd pairwise-coprime 4-term AP of squares
 `a₁ < b₁ < c₁ < d₁` to a strictly smaller non-constant 4-term AP `(A^2, B^2, C^2, D^2)`
 with `max A D < d₁`. -/
-@[category API, AMS 11]
 private lemma descent_from_odd_coprime_ap {a₁ b₁ c₁ d₁ : ℕ}
     (hab : a₁ < b₁) (hbc : b₁ < c₁) (hcd : c₁ < d₁)
     (ha_odd : a₁ % 2 = 1) (hb_odd : b₁ % 2 = 1) (hc_odd : c₁ % 2 = 1) (hd_odd : d₁ % 2 = 1)
@@ -760,7 +747,6 @@ private lemma descent_from_odd_coprime_ap {a₁ b₁ c₁ d₁ : ℕ}
 
 /-- **Fermat's Theorem on Four Squares in Arithmetic Progression (Euler 1780):** no four
 integer squares can form a non-constant arithmetic progression. -/
-@[category research solved, AMS 11]
 theorem no_four_squares_in_ap (a b c d : ℤ)
     (h1 : a ^ 2 + c ^ 2 = 2 * b ^ 2) (h2 : b ^ 2 + d ^ 2 = 2 * c ^ 2) :
     a ^ 2 = b ^ 2 := by
@@ -956,7 +942,6 @@ quadratic polynomial $Ax^2 + Bx + C$ ($A \neq 0$) splits into linear factors ove
 at four consecutive shifts $j = 0, 1, 2, 3$ (equivalently, its four discriminants
 $B^2 - 4A(C + j)$ cannot all be integer squares). Thus $L = 3$ (`Erdos389Triples.lean`) is the
 exact theoretical ceiling of 1-variable quadratic splitting. -/
-@[category research solved, AMS 11]
 theorem no_four_consecutive_split_quadratics (A B C : ℤ) (hA : A ≠ 0) :
     ¬ (∀ j : Fin 4, ∃ s : ℤ, B ^ 2 - 4 * A * (C + j.val) = s ^ 2) := by
   intro hall

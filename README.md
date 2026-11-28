@@ -59,8 +59,8 @@ No `sorry`, no `native_decide`, no extra axioms.
 
 ## Building
 
-Requires [elan](https://github.com/leanprover/elan). The Lean toolchain (`leanprover/lean4:v4.33.1`)
-and Mathlib (`v4.33.1`) are pinned by `lean-toolchain` and `lake-manifest.json`.
+Requires [elan](https://github.com/leanprover/elan). The Lean toolchain (`leanprover/lean4:v4.35.0`)
+and Mathlib (`v4.35.0`) are pinned by `lean-toolchain` and `lake-manifest.json`.
 
 ```
 lake exe cache get      # optional: prebuilt Mathlib
@@ -68,11 +68,11 @@ lake build              # builds the 10 modules in Erdos389396/ (about 6 minutes
 lake env lean CheckAxioms.lean
 ```
 
-This repository depends on
-[google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures) as a
-Lake package, pinned at commit `f606af160664c5a10952e9a957b100a1cd45bbeb`, for the problem
-statements `Erdos389.erdos_389` and `Erdos396.erdos_396` and a small utility library. Nothing in
-formal-conjectures is modified. Last verified with a clean `lake build` at that pin.
+The problem statements `Erdos389.erdos_389` and `Erdos396.erdos_396` are vendored from
+[google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures)
+(Apache-2.0) under `FormalConjectures/`. Palomar requires Lean 4.35 or later, while that
+package is still on Lean 4.33.1, so it is not a Lake dependency here. Last verified with a
+clean `lake build` on Lean 4.35.0 and Mathlib v4.35.0.
 
 ## Layout
 
